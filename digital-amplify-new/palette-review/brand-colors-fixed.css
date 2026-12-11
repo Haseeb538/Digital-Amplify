@@ -1,0 +1,91 @@
+/* Brand tokens and their legacy accent aliases. */
+:root {
+    --primary:#123E64;
+    --accent:#F46B20;
+    --secondary:#E7EEF7;
+    --background:#F8F9FB;
+    --white:#FFFFFF;
+    --text-muted:#64748B;
+    --orange:var(--accent);
+    --silver:var(--text-muted);
+    --graphite:var(--secondary);
+    --obsidian:var(--background);
+}
+body{background-color:var(--background);color:var(--primary);color-scheme:light}
+.editorial-home{--ed-ink:var(--background);--ed-graphite:var(--secondary);--ed-white:var(--primary);--ed-silver:var(--text-muted)}
+.home :is(.ref-about,.ref-body,.ref-work){--ref-line:#123e6433}
+.home :is(.ref-about,.ref-work,.ref-body) h2 em,.home :is(.ref-about,.ref-body,.ref-work) .ed-kicker,.home .ref-index a:first-child{color:var(--primary)}
+.home :is(.ref-about,.ref-body,.ref-work,#contact) .ed-kicker::before{background-color:var(--accent)}
+.home .ref-copy p:not(.ed-kicker),.home .ref-step p,.home .ref-index,.concept-detail,.footer-secondary{color:var(--text-muted)}
+.home .ref-disciplines li,.home .ref-service,.home .spread-caption,.editorial-footer,.footer-primary{border-color:#123e6433}
+.home .ref-about,.home .ref-expertise,.about-close,.services-close,.exp-close{background-color:var(--secondary)}
+.home .ref-split .ref-art::after{background:none}
+.home .ref-work .spread-caption{background-color:transparent;color:var(--primary)}
+.home .ref-button,.home .ref-work-controls button:not(:disabled){background-color:var(--white);border-color:var(--accent);color:var(--primary)}
+.home .ref-button:hover{background-color:var(--secondary);color:var(--primary)}
+.home .ref-work-controls button:disabled{background-color:transparent;color:var(--text-muted);border-color:currentColor}
+.ed-arrow,.expert-row,.expertise-list,.ed-text-link{border-color:#123e6455}
+.home .ref-service{background-color:var(--primary)}
+.home .ref-service a{background:none;color:var(--white)}
+.home .ref-service a span,.home .ref-service a strong{background-color:var(--primary);box-shadow:.2em 0 var(--primary),-.2em 0 var(--primary)}
+.home .ref-service a span{color:var(--secondary)}
+.editorial-footer{background-color:var(--secondary);color:var(--primary)}
+.editorial-footer .footer-secondary{color:var(--primary)}
+
+/* The homepage inquiry stays cinematic. The artwork is one native background layer. */
+.home .editorial-home #contact.contact-section{
+    --inquiry-surface:color-mix(in srgb,var(--primary) 43%,#080808);
+    --inquiry-control:color-mix(in srgb,var(--primary) 55%,#080808);
+    background:var(--inquiry-surface) url(media/services-motion.webp) left bottom / min(46%,720px) auto no-repeat;
+    color:var(--white);
+    color-scheme:dark;
+}
+.home #contact .contact-lead,.home #contact .contact-grid{background-color:transparent}
+.home #contact .contact-lead{align-self:start;padding-bottom:clamp(12rem,25vw,21rem)}
+.home #contact .contact-grid{padding:clamp(.65rem,1vw,1.3rem) 0}
+.home #contact :is(.ed-kicker,.ref-inquiry-intro,.inquiry-instruction,.inquiry-services label,.contact-info a){color:var(--secondary)}
+.home #contact .ed-title>span:last-child{color:var(--accent)}
+.home #contact :is(input:not([type=checkbox]),textarea,select){
+    background-color:var(--inquiry-control);
+    border-color:#e7eef76b;
+    color:var(--white);
+}
+.home #contact .inquiry-notice{background-color:var(--inquiry-control);color:var(--secondary)}
+.home #contact .inquiry-submit,.home #contact .contact-cta{background-color:var(--accent);border-color:var(--accent);color:#08223b}
+.home #contact .contact-cta span{color:inherit}
+.home #contact :is(.inquiry-submit,.contact-cta):hover{background-color:var(--secondary);border-color:var(--secondary);color:var(--primary)}
+@media(max-width:700px){
+    .home .editorial-home #contact.contact-section{
+        background-position:center clamp(11.5rem,53vw,15rem);
+        background-size:100% auto;
+    }
+    .home #contact .contact-lead{padding-bottom:clamp(9rem,49vw,21.5rem)}
+    .home #contact .contact-grid{padding-block:.4rem 0}
+}
+
+/* Keep the live cinematic treatment and project handoff colors. */
+.site-header,.unbound,.about-hero,.services-stage,.exp-hero,.feature-slot .work-feature{color:var(--white)}
+.site-header .brand svg path,.editorial-footer .brand svg path{fill:var(--accent)}
+.site-header .nav-toggle,.site-header:has(.nav-toggle[aria-expanded=true]) .site-nav,.unbound-bar :is(button,select){background-color:var(--primary);color:var(--white);border-color:#e7eef788}
+.unbound .unbound-summary{color:var(--secondary)}
+.unbound-stage:after,.home .feature-slot .work-feature:before{background:none}
+.home .unbound-stage::before{background-color:var(--background)}
+.home .feature-slot .work-feature-meta{background:var(--primary)}
+.home .feature-slot .work-feature-meta span span{color:var(--secondary)}
+.about-hero-copy,.services-hero-copy,.exp-hero-copy,.unbound-copy,.site-header{text-shadow:0 1px 4px #08223b,0 1px 16px #08223b}
+
+/* Existing interior pages use unwashed imagery and readable editorial surfaces. */
+.about-hero::after,.services-stage::after,.exp-hero::after{background:none}
+.principle-art img{opacity:1}
+.about-page,.services-page,.experience-page{--ed-silver:var(--text-muted)}
+.about-story-copy,.about-story-copy>p,.principle-controls details p,.about-capabilities small,.process-copy p,.exp-lab-controls p{color:var(--text-muted)}
+.about-hero-copy .ed-kicker,.services-hero-copy .ed-kicker,.exp-hero-copy .ed-kicker,.services-hero-copy .services-disciplines{color:var(--white)}
+.services-index a[aria-current],.services-index a:hover{color:var(--primary)}
+.about-page :is(.about-capabilities a,.about-capabilities ul,.about-purpose-copy article,.principle-controls details),
+.services-page :is(.services-index,.service-scope,.connected-work),
+.experience-page :is(.exp-lab-controls,.exp-information details,.exp-related>a){border-color:#123e6433}
+.exp-lab-controls :is(select,button){background-color:var(--white);border-color:#64748b99;color:var(--primary)}
+body:has(main.content) .site-header{color:var(--primary);text-shadow:none}
+@media(max-width:850px){
+    body:has(main.content) .site-header:has(.nav-toggle[aria-expanded=true]) .site-nav{color:var(--white)}
+}

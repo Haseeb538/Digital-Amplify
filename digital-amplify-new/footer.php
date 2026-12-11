@@ -1,0 +1,1 @@
+<footer class="footer"><a class="brand" href="<?php echo esc_url(home_url('/')); ?>"><span class="mark"></span>Digital Amplify</a><span>© <?php echo esc_html(wp_date('Y')); ?> Digital Amplify</span><a href="#main">Back to top ↑</a></footer><?php wp_footer(); ?></body></html>

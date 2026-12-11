@@ -1,0 +1,790 @@
+--- /dev/null
++++ b/page-creative-digital-experiences.php
+@@ -0,0 +1,2 @@
++<?php
++require get_theme_file_path('page-experience.php');
+--- /dev/null
++++ b/page-experience.php
+@@ -0,0 +1,98 @@
++<?php
++/**
++ * Template Name: Beyond the Screen
++ * Template Post Type: page
++ */
++get_header();
++$fields = dan_experience_fields();
++$copy = static function (string $key) use ($fields): void { echo esc_html(dan_experience_copy($key, $fields)); };
++$hero = wp_get_attachment_image_url((int) get_theme_mod('dan_exp_hero_image'), 'full');
++$contact = get_theme_mod('dan_exp_cta_url') ?: get_theme_mod('dan_project_url') ?: home_url('/#project-inquiry');
++$feature = get_theme_mod('dan_exp_feature_url') ?: '#experience-project-detail';
++?>
++<main id="main" class="experience-page" data-experience>
++    <section class="exp-hero" aria-labelledby="experience-title">
++        <picture class="exp-hero-image">
++            <?php if (!$hero) { ?><source media="(max-width: 650px)" srcset="<?php echo esc_url(get_theme_file_uri('assets/media/experience-hero-mobile.webp')); ?>"><?php } ?>
++            <img src="<?php echo esc_url($hero ?: get_theme_file_uri('assets/media/experience-hero.webp')); ?>" alt="" fetchpriority="high" decoding="async">
++        </picture>
++        <div class="exp-hero-copy">
++            <p class="ed-kicker"><span>01</span> / Creative Digital Experiences</p>
++            <h1 id="experience-title"><span><?php $copy('hero_first'); ?></span><span><?php $copy('hero_second'); ?></span></h1>
++            <p><?php $copy('intro'); ?></p>
++        </div>
++        <a class="exp-enter" href="#experience-lab"><span aria-hidden="true">↓</span> Enter the Experience</a>
++    </section>
++    <section class="ed-section experience-lab" id="experience-lab" aria-labelledby="lab-title" tabindex="-1">
++        <div class="exp-lab-heading"><div><p class="ed-kicker"><span>02</span> / Play with the medium</p><h2 class="exp-title" id="lab-title">Experience Lab<span>.</span></h2></div></div>
++        <div class="exp-lab-grid">
++            <figure class="exp-lab-view" tabindex="0" aria-label="Interactive sculpture" aria-describedby="lab-instructions" data-lab-view>
++                <?php dan_editorial_image('experience-technology'); ?>
++                <canvas class="exp-canvas" aria-hidden="true" hidden></canvas>
++            </figure>
++            <div class="exp-lab-controls" data-lab-controls hidden>
++                <p id="lab-instructions">Drag to rotate. On touch, swipe sideways. With a keyboard, focus the sculpture and use the arrow keys.</p>
++                <label>Form <select data-lab-form><option value="sculpture">Abstract sculpture</option><option value="orb">Orb</option><option value="particles">Particle transformation</option></select></label>
++                <label>Material <select data-lab-material><option value="chrome">Polished chrome</option><option value="titanium">Brushed titanium</option><option value="orange">Orange metallic finish</option></select></label>
++                <label>Lighting <select data-lab-light><option value="warm">Cinematic orange</option><option value="blue">Cool blue</option><option value="neutral">Neutral studio</option></select></label>
++                <label>Zoom <input data-lab-zoom type="range" min="0.75" max="1.5" step="0.05" value="1"></label>
++                <label>Animation speed <input data-lab-speed type="range" min="0.25" max="2" step="0.25" value="1"></label>
++                <div><button data-lab-play type="button">Pause rotation</button><button data-lab-reset type="button">Reset</button></div>
++            </div>
++            <p data-lab-fallback class="exp-lab-note">Still study. The interactive controls appear when WebGL is available.</p>
++        </div>
++        <?php while (have_posts()) { the_post(); if (trim(get_the_content()) !== '') { ?>
++            <div class="exp-original-content"><?php the_content(); ?></div>
++        <?php } } ?>
++    </section>
++    <section class="ed-section exp-capabilities" aria-labelledby="experience-capabilities">
++        <p class="ed-kicker"><span>03</span> / What we create</p><h2 class="exp-title" id="experience-capabilities">Beyond the interface<span>.</span></h2>
++        <?php $i = 0; foreach (dan_experience_capabilities() as $key => [$title]) { ?>
++            <article>
++                <div><p class="ed-kicker"><span><?php echo esc_html(sprintf('%02d', ++$i)); ?></span></p><h3><?php echo esc_html($title); ?></h3><p><?php $copy($key); ?></p></div>
++                <figure class="ed-reveal"><?php dan_editorial_image('experience-' . $key); ?><figcaption>Concept demonstration</figcaption></figure>
++            </article>
++        <?php } ?>
++    </section>
++    <section class="ed-section exp-story" aria-labelledby="experience-story">
++        <p class="ed-kicker"><span>04</span> / From concept to interaction</p>
++        <h2 class="exp-title" id="experience-story">Ideas take form<span>.</span></h2>
++        <div class="process-flow">
++            <ol class="process-stages" data-process>
++                <?php foreach ([
++                    ['Imagine', 'Start with an outline. Find the gesture, silhouette and rhythm.', 'experience-technology'],
++                    ['Experiment', 'Try the idea in motion. Test the materials, light and interaction.', 'experience-interactive'],
++                    ['Experience', 'Combine the details into an experience people can explore.', 'experience-installations'],
++                ] as $i => [$title, $text, $art]) { ?>
++                    <li class="process-stage"><div class="process-copy"><span class="process-number"><?php echo esc_html(sprintf('%02d', $i + 1)); ?></span><h3><?php echo esc_html($title); ?></h3><p><?php echo esc_html($text); ?></p></div>
++                        <span class="process-node" aria-hidden="true"></span><figure class="process-media" data-experience-stage="<?php echo esc_attr((string) $i); ?>"><?php dan_editorial_image($art); ?></figure>
++                    </li>
++                <?php } ?>
++            </ol>
++        </div>
++    </section>
++    <section class="ed-section exp-feature" aria-labelledby="experience-feature">
++        <p class="ed-kicker"><span>05</span> / Featured concept study</p><h2 class="exp-title" id="experience-feature"><?php $copy('feature_name'); ?><span>.</span></h2>
++        <figure class="ed-reveal"><?php dan_editorial_image((int) get_theme_mod('dan_exp_feature_image') ?: 'experience-installations'); ?></figure>
++        <a class="ed-text-link" href="<?php echo esc_url($feature); ?>">Explore project details <span aria-hidden="true">↗</span></a>
++        <div class="exp-detail" id="experience-project-detail" tabindex="-1"><h3>Project details</h3><p><?php $copy('feature_copy'); ?></p><p><?php $copy('feature_tools'); ?></p><a class="ed-text-link" href="#experience-lab">Try the Experience Lab ↑</a></div>
++    </section>
++    <section class="ed-section exp-information" aria-label="Technology and frequently asked questions">
++        <div><p class="ed-kicker"><span>06</span> / Technology</p><h2>Built for the browser.</h2><p><?php $copy('tech'); ?></p></div>
++        <div><p class="ed-kicker"><span>07</span> / FAQ</p><h2>Good questions.</h2>
++            <?php foreach (dan_experience_faq() as $i => $entry) { ?><details><summary><?php $copy('question_' . $i); ?></summary><p><?php $copy('answer_' . $i); ?></p></details><?php } ?>
++        </div>
++    </section>
++    <section class="ed-section exp-related" aria-labelledby="exp-related-title">
++        <p class="ed-kicker">Explore more</p><h2 id="exp-related-title">Related services.</h2>
++        <?php foreach (dan_creative_worlds() as $slug => [$title]) {
++            if ($slug === 'creative-digital-experiences') continue;
++            $link = get_theme_mod('dan_exp_related_' . $slug) ?: dan_service_url($slug);
++        ?><a href="<?php echo esc_url($link); ?>"><?php echo esc_html($title); ?><span aria-hidden="true">↗</span></a><?php } ?>
++    </section>
++    <section class="ed-section exp-close" aria-labelledby="exp-close-title" data-contact>
++        <div class="contact-lead"><div><p class="ed-kicker">Digital Amplify / Start a conversation</p><h2 class="ed-title ed-mask" id="exp-close-title"><span><b><?php $copy('cta_first'); ?></b></span><span><b><?php $copy('cta_second'); ?></b></span></h2></div>
++        <a class="contact-cta" data-magnetic href="<?php echo esc_url($contact); ?>"><?php $copy('cta_label'); ?> <span aria-hidden="true">↗</span></a></div>
++    </section>
++</main>
++<?php get_footer(); ?>
+--- /dev/null
++++ b/experience-content.php
+@@ -0,0 +1,82 @@
++<?php
++defined('ABSPATH') || exit;
++
++function dan_is_experience(): bool
++{
++    return is_page('creative-digital-experiences') || is_page_template('page-experience.php');
++}
++
++function dan_experience_capabilities(): array
++{
++    return [
++        'websites' => ['Immersive websites', 'Cinematic websites, scroll-driven storytelling and WebGL experiences that give visitors a reason to explore.'],
++        'interactive' => ['Interactive experiences', 'Digital presentations, configurators and responsive interfaces that let people explore a product at their own pace.'],
++        'installations' => ['Digital installations', 'Conceptual exhibition environments, large-scale displays and imagery designed for physical space.'],
++        'technology' => ['Creative technology', 'Generative visuals, experimental interfaces and creative coding that make unfamiliar ideas tangible.'],
++    ];
++}
++
++function dan_experience_faq(): array
++{
++    return [
++        ['What is an immersive digital experience?', 'It is a digital experience that invites participation through movement, interaction or spatial storytelling.'],
++        ['Can interactive experiences work on mobile devices?', 'Yes. We adapt controls and graphics quality for smaller screens and touch input, with a still alternative where appropriate.'],
++        ['Can 3D experiences integrate with WordPress?', 'Yes. This page is a WordPress template, and the Experience Lab runs in the browser with Three.js.'],
++        ['How do you optimize interactive websites?', 'We control geometry and texture sizes, load scenes progressively, and suspend rendering outside the viewport.'],
++        ['Can you develop custom digital experiences for our brand?', 'Yes. Tell us what you want people to see, feel and do, and we can explore the right format with you.'],
++    ];
++}
++
++function dan_experience_fields(): array
++{
++    $fields = [
++        'hero_first' => ['Hero first line', 'Beyond'],
++        'hero_second' => ['Hero second line', 'The screen.'],
++        'intro' => ['Hero introduction', "We don't just create digital experiences. We create worlds you can explore."],
++        'feature_name' => ['Featured project name', 'FORMA'],
++        'feature_copy' => ['Featured project overview', 'A concept exhibition for an architectural identity. The installation combines a panoramic curved display, responsive editorial screens and a visual language shaped by movement.'],
++        'feature_tools' => ['Featured project features and technology', 'Concept features include projection mapping, a responsive exhibition interface and motion studies. The live demonstration on this page uses Three.js and WebGL.'],
++        'tech' => ['Technology description', 'Three.js and WebGL render the Lab. GSAP ScrollTrigger synchronizes the editorial sequence. JavaScript, HTML and CSS drive the interactions inside this custom WordPress theme.'],
++        'cta_first' => ['Closing first line', 'Imagine more.'],
++        'cta_second' => ['Closing second line', 'Experience more.'],
++        'cta_label' => ['Closing button label', 'Start a Project'],
++    ];
++    foreach (dan_experience_capabilities() as $key => [$title, $copy]) {
++        $fields[$key] = [$title . ' description', $copy];
++    }
++    foreach (dan_experience_faq() as $i => [$question, $answer]) {
++        $fields['question_' . $i] = ['Question ' . ($i + 1), $question];
++        $fields['answer_' . $i] = ['Answer ' . ($i + 1), $answer];
++    }
++    return $fields;
++}
++
++function dan_experience_copy(string $key, array $fields): string
++{
++    return (string) get_theme_mod('dan_exp_' . $key, $fields[$key][1]);
++}
++
++add_action('customize_register', static function ($customize): void {
++    $customize->add_section('dan_experience', ['title' => 'Creative Digital Experiences']);
++    foreach (dan_experience_fields() as $key => [$label, $default]) {
++        $id = 'dan_exp_' . $key;
++        $customize->add_setting($id, ['default' => $default, 'sanitize_callback' => 'sanitize_textarea_field']);
++        $customize->add_control($id, ['section' => 'dan_experience', 'label' => $label, 'type' => 'textarea']);
++    }
++    foreach (['hero_image' => 'Hero artwork', 'feature_image' => 'Featured project artwork'] as $key => $label) {
++        $id = 'dan_exp_' . $key;
++        $customize->add_setting($id, ['sanitize_callback' => 'absint']);
++        $customize->add_control(new WP_Customize_Media_Control($customize, $id, [
++            'section' => 'dan_experience', 'label' => $label, 'mime_type' => 'image',
++        ]));
++    }
++    $links = ['cta_url' => 'Start a Project destination', 'feature_url' => 'Featured project destination'];
++    foreach (dan_creative_worlds() as $slug => [$title]) {
++        if ($slug !== 'creative-digital-experiences') $links['related_' . $slug] = $title . ' destination';
++    }
++    foreach ($links as $key => $label) {
++        $id = 'dan_exp_' . $key;
++        $customize->add_setting($id, ['sanitize_callback' => 'esc_url_raw']);
++        $customize->add_control($id, ['section' => 'dan_experience', 'label' => $label, 'type' => 'url']);
++    }
++});
+--- /dev/null
++++ b/assets/experience.css
+@@ -0,0 +1,59 @@
++.experience-page{overflow:clip;--ed-silver:#b8b8b8}
++.exp-hero{height:100svh;min-height:550px;position:relative;isolation:isolate;overflow:hidden;background:#080808}
++.exp-hero-image,.exp-hero-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
++.exp-hero-image{--exp-scale:1;z-index:-2;transform-origin:72% 51%;transform:translate(var(--exp-x,0px),var(--exp-y,0px)) scale(var(--exp-scale,1))}
++.exp-hero::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#080808bb,transparent 78%),linear-gradient(0deg,#080808 0%,transparent 34%);pointer-events:none}
++.exp-hero-copy{position:absolute;top:48%;left:var(--gutter);right:var(--gutter);translate:0 -29%}
++.exp-hero h1{font-size:clamp(4rem,10vw,10rem);text-transform:uppercase;line-height:.88;letter-spacing:-.075em;margin:0}
++.exp-hero h1 span,.exp-title span{display:inline}
++.exp-hero h1 span{display:block}
++.exp-hero h1 span:last-child,.exp-title span{color:var(--orange)}
++.exp-hero-copy>p:last-child{max-width:31ch;color:var(--white);font-size:clamp(1rem,1.55vw,1.35rem)}
++.exp-enter{position:absolute;bottom:clamp(1.5rem,5vh,3rem);left:var(--gutter);display:inline-flex;gap:.85rem;align-items:center;font-size:.83rem}
++.exp-enter span{display:grid;place-items:center;width:40px;height:40px;border:1px solid #ff5a1f88;border-radius:50%;color:var(--orange)}
++.exp-title{font-size:clamp(3.3rem,8vw,8rem);line-height:.91;letter-spacing:-.072em;margin:0}
++.experience-lab{padding-top:clamp(2.6rem,6vw,6rem);scroll-margin-top:1rem}
++.exp-lab-heading{margin-bottom:clamp(1.6rem,4vw,3.6rem)}
++.exp-lab-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,.36fr);gap:clamp(1.2rem,4vw,4rem);align-items:start}
++.exp-lab-view{position:relative;min-height:310px;aspect-ratio:1.57;margin:0;background:#191919;overflow:hidden;touch-action:pan-y}
++.exp-lab-view>img,.exp-canvas,.exp-story .process-media canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
++.exp-lab-view.exp-live{cursor:grab}
++.exp-lab-view.exp-live:active{cursor:grabbing}
++.exp-lab-controls{display:grid;gap:.8rem;border-top:1px solid #ffffff42;padding-top:1rem}
++.exp-lab-controls p,.exp-lab-note,.exp-original-content{color:var(--silver);font-size:.92rem;margin:.1rem 0}
++.exp-lab-controls label{display:grid;gap:.2rem;font-size:.85rem}
++.exp-lab-controls select,.exp-lab-controls button{padding:.65rem;background:#191919;border:1px solid #ffffff45;border-radius:0;color:var(--white);font:inherit;min-height:42px}
++.exp-lab-controls input{width:100%;accent-color:var(--orange)}
++.exp-lab-controls button{cursor:pointer}
++.exp-lab-controls button:hover{border-color:var(--orange)}
++.exp-lab-controls>div{display:flex;flex-wrap:wrap;gap:.6rem}
++.exp-original-content{margin-top:2rem;max-width:45rem}
++.exp-capabilities,.exp-story,.exp-feature,.exp-information,.exp-related,.exp-close{border-top:1px solid #ffffff26}
++.exp-capabilities article{display:grid;grid-template-columns:.72fr 1.28fr;gap:clamp(1.5rem,6vw,7rem);align-items:center;margin-top:clamp(2.4rem,6vw,7rem)}
++.exp-capabilities article:nth-of-type(even){grid-template-columns:1.28fr .72fr}
++.exp-capabilities article:nth-of-type(even) figure{grid-area:1/1}
++.exp-capabilities article:nth-of-type(even)>div{grid-area:1/2}
++.exp-capabilities h3,.exp-detail h3,.exp-information h2,.exp-related h2{font-size:clamp(1.8rem,4.2vw,4.9rem);font-weight:650;line-height:.98;letter-spacing:-.063em;margin:.15rem 0 .72rem}
++.exp-capabilities article p:not(.ed-kicker),.exp-detail p,.exp-information p{color:var(--silver)}
++.exp-capabilities figure,.exp-feature figure{position:relative;margin:0;overflow:hidden;background:#191919}
++.exp-capabilities figure img,.exp-feature figure img{display:block;width:100%;height:auto;aspect-ratio:1.76;object-fit:cover}
++.exp-capabilities figcaption{position:absolute;bottom:.55rem;left:.55rem;padding:.25rem .4rem;background:#080808dc;font-size:.64rem;letter-spacing:.05em;text-transform:uppercase}
++.exp-story .process-flow,.exp-feature figure{margin-top:clamp(2rem,5vw,5rem)}
++.exp-feature figure{margin-bottom:1rem}
++.exp-detail{padding-top:clamp(2rem,4vw,4rem);max-width:48rem;scroll-margin-top:1rem}
++.exp-information{display:grid;grid-template-columns:.7fr 1.3fr;gap:clamp(1.5rem,7vw,8rem)}
++.exp-information details,.exp-related>a{padding:1rem 0;border-top:1px solid #ffffff39}
++.exp-information summary{cursor:pointer;font-weight:600}
++.exp-information details p{margin:.7em 0 0}
++.exp-related>a{display:flex;justify-content:space-between;gap:1rem;font-size:clamp(1rem,2.4vw,2.4rem);font-weight:600}
++.exp-related>a span{color:var(--orange)}
++.exp-close{background:#101010}
++@media(max-width:740px){
++ .exp-lab-grid,.exp-information,.exp-capabilities article,.exp-capabilities article:nth-of-type(even){grid-template-columns:1fr}
++ .exp-capabilities article:nth-of-type(even) figure,.exp-capabilities article:nth-of-type(even)>div{grid-area:auto}
++ .exp-hero-copy{top:auto;bottom:112px;translate:none}
++ .exp-hero h1{font-size:clamp(3rem,13vw,6rem)}
++ .exp-hero::after{background:linear-gradient(0deg,#080808 0%,#080808a1 36%,transparent 75%)}
++ .exp-lab-view{min-height:250px}
++}
++@media(prefers-reduced-motion:no-preference){.exp-enter span{animation:exp-guide 2.5s ease-in-out 3}@keyframes exp-guide{50%{translate:0 5px}}}
+--- /dev/null
++++ b/assets/js/experience.js
+@@ -0,0 +1,24 @@
++(() => {
++    const page = document.querySelector('[data-experience]');
++    if (!page) return;
++    const hero = page.querySelector('.exp-hero');
++    const art = hero.querySelector('.exp-hero-image');
++    window.gsap?.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
++        const motion = window.gsap.fromTo(art, { '--exp-scale': 1 }, { '--exp-scale': 1.22, ease: 'none',
++            scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom 28%', scrub: .22 }
++        });
++        const move = event => {
++            if (event.pointerType === 'touch') return;
++            art.style.setProperty('--exp-x', ((event.clientX / innerWidth - .5) * 9) + 'px');
++            art.style.setProperty('--exp-y', ((event.clientY / innerHeight - .5) * 7) + 'px');
++        };
++        const reset = () => { art.style.removeProperty('--exp-x'); art.style.removeProperty('--exp-y'); };
++        hero.addEventListener('pointermove', move);
++        hero.addEventListener('pointerleave', reset);
++        return () => { motion.kill(); hero.removeEventListener('pointermove', move); hero.removeEventListener('pointerleave', reset); reset(); };
++    });
++
++    const start = () => import('./experience-lab.js').then(({ mountExperience }) => mountExperience(page)).catch(() => {});
++    if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 850 });
++    else setTimeout(start, 100);
++})();
+--- /dev/null
++++ b/assets/js/experience-lab.js
+@@ -0,0 +1,261 @@
++import {
++    AmbientLight, BufferGeometry, CanvasTexture, Color, DirectionalLight, EquirectangularReflectionMapping,
++    Float32BufferAttribute, Group, Mesh, MeshBasicMaterial, MeshStandardMaterial, PerspectiveCamera,
++    Points, PointsMaterial, Scene, SphereGeometry, SRGBColorSpace, Vector3, WebGLRenderer
++} from '../vendor/three.module.js';
++
++const clamp = (value, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, value));
++const TAU = Math.PI * 2;
++
++function braid() {
++    const positions = [], indices = [];
++    for (let ribbon = 0; ribbon < 3; ribbon++) {
++        const offset = positions.length / 3;
++        const phase = ribbon * TAU / 3;
++        const center = t => {
++            const r = 1.26 + Math.cos(t * 3 + phase) * .32;
++            return new Vector3(Math.cos(t + phase) * r, Math.sin(t + phase) * r, Math.sin(t * 3 + phase) * .52);
++        };
++        for (let row = 0; row <= 96; row++) {
++            const t = row * TAU / 96;
++            const origin = center(t);
++            const tangent = center(t + .01).sub(center(t - .01)).normalize();
++            const normal = new Vector3(0, 0, 1).cross(tangent).normalize();
++            const binormal = tangent.clone().cross(normal);
++            const turn = t * 1.5 + phase;
++            const broad = normal.clone().multiplyScalar(Math.cos(turn)).addScaledVector(binormal, Math.sin(turn));
++            const narrow = tangent.clone().cross(broad);
++            for (let col = 0; col <= 8; col++) {
++                const theta = col * TAU / 8;
++                const point = origin.clone().addScaledVector(broad, Math.cos(theta) * .24).addScaledVector(narrow, Math.sin(theta) * .084);
++                positions.push(point.x, point.y, point.z);
++                if (row < 96 && col < 8) {
++                    const i = offset + row * 9 + col;
++                    indices.push(i, i + 1, i + 9, i + 1, i + 10, i + 9);
++                }
++            }
++        }
++    }
++    const geometry = new BufferGeometry();
++    geometry.setAttribute('position', new Float32BufferAttribute(positions, 3));
++    geometry.setIndex(indices);
++    geometry.computeVertexNormals();
++    return geometry;
++}
++
++function reflection() {
++    const sheet = Object.assign(document.createElement('canvas'), { width: 128, height: 64 });
++    const ctx = sheet.getContext('2d');
++    ctx.fillStyle = '#40424c'; ctx.fillRect(0, 0, 128, 64);
++    for (const [x, y, w, h, color] of [[6, 9, 28, 7, '#ffffff'], [47, 26, 24, 11, '#e3e9ff'], [88, 12, 24, 22, '#8a94a7'], [103, 43, 25, 7, '#e6b48f']]) {
++        ctx.fillStyle = color; ctx.fillRect(x, y, w, h);
++    }
++    const texture = new CanvasTexture(sheet);
++    texture.mapping = EquirectangularReflectionMapping;
++    texture.colorSpace = SRGBColorSpace;
++    return texture;
++}
++
++export function mountExperience(page) {
++    const view = page.querySelector('[data-lab-view]');
++    const canvas = view.querySelector('canvas');
++    const controls = page.querySelector('[data-lab-controls]');
++    const fallback = page.querySelector('[data-lab-fallback]');
++    const stages = [...page.querySelectorAll('[data-experience-stage]')];
++    const context = canvas.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'low-power' });
++    if (!context) return;
++
++    const renderer = new WebGLRenderer({ canvas, context, antialias: false });
++    const scene = new Scene();
++    scene.background = new Color(0x111113);
++    scene.environment = reflection();
++    const camera = new PerspectiveCamera(39, 1.6, .1, 36);
++    const group = new Group();
++    scene.add(group, new AmbientLight(0x7c879b, .48));
++    const key = new DirectionalLight(0xff7137, 4.1);
++    key.position.set(3, -1, 4);
++    const rim = new DirectionalLight(0xc2d3ff, 2.4);
++    rim.position.set(-4, 3, -2);
++    scene.add(key, rim);
++
++    const geometry = braid();
++    const orbGeometry = new SphereGeometry(1.18, 42, 28);
++    const base = geometry.attributes.position;
++    const mobile = matchMedia('(max-width: 740px)').matches;
++    const count = mobile ? 720 : 1350;
++    const spread = new Float32Array(count * 3);
++    const start = new Float32Array(count * 3);
++    const buffer = new Float32Array(count * 3);
++    for (let i = 0; i < count; i++) {
++        const j = (i * 61) % base.count;
++        const k = i * 3;
++        start[k] = base.getX(j); start[k + 1] = base.getY(j); start[k + 2] = base.getZ(j);
++        const y = 1 - 2 * (i + .5) / count;
++        const r = (1.25 + .43 * ((i * 53) % 91) / 91);
++        const ring = Math.sqrt(1 - y * y);
++        const a = i * 2.399963;
++        spread[k] = r * ring * Math.cos(a); spread[k + 1] = r * y; spread[k + 2] = r * ring * Math.sin(a);
++    }
++    buffer.set(start);
++    const particlesGeometry = new BufferGeometry();
++    particlesGeometry.setAttribute('position', new Float32BufferAttribute(buffer, 3));
++    particlesGeometry.boundingSphere = null;
++
++    const common = { metalness: .97, roughness: .17, color: 0xc9cbd4, transparent: true };
++    const metal = new MeshStandardMaterial(common);
++    const orbMetal = new MeshStandardMaterial(common);
++    const wireMaterial = new MeshBasicMaterial({ color: 0xff7841, wireframe: true, transparent: true, depthWrite: false });
++    const pointMaterial = new PointsMaterial({ color: 0xffa17e, size: .025, transparent: true, depthWrite: false });
++    const sculpture = new Mesh(geometry, metal), orb = new Mesh(orbGeometry, orbMetal);
++    const wire = new Mesh(geometry, wireMaterial), particles = new Points(particlesGeometry, pointMaterial);
++    particles.frustumCulled = false;
++    group.add(sculpture, orb, wire, particles);
++
++    const form = controls.querySelector('[data-lab-form]'), material = controls.querySelector('[data-lab-material]');
++    const lighting = controls.querySelector('[data-lab-light]'), zoom = controls.querySelector('[data-lab-zoom]');
++    const speed = controls.querySelector('[data-lab-speed]'), play = controls.querySelector('[data-lab-play]');
++    const motion = matchMedia('(prefers-reduced-motion: reduce)');
++    const fabric = { chrome: [0xc9cbd4, .17], titanium: [0xa7a7ae, .4], orange: [0xff5a1f, .25] };
++    const lamps = { warm: [0xff7137, 0xc2d3ff], blue: [0x679aff, 0xabc9ff], neutral: [0xf5f5f0, 0xf2e8dc] };
++    let playing = !motion.matches, spin = 0, rx = .21, ry = -.31, drag;
++    let frame = 0, last = 0, target = null, disposed = false, resolution = mobile ? .9 : 1.13;
++    let from = 0, orbMix = 0, particleMix = 0, size = '', slow = 0;
++    const visibility = new Map();
++    const targets = [view, ...stages];
++
++    function update(fromFrame, storytelling) {
++        const config = fabric[storytelling ? 'chrome' : material.value];
++        const colors = lamps[storytelling ? 'warm' : lighting.value];
++        for (const surface of [metal, orbMetal]) {
++            surface.color.setHex(config[0]); surface.roughness = config[1];
++        }
++        key.color.setHex(colors[0]); rim.color.setHex(colors[1]);
++        pointMaterial.color.setHex(lighting.value === 'blue' && !storytelling ? 0x8eb6ff : 0xffa17e);
++
++        let wireMix = 0;
++        if (storytelling) {
++            const index = Number(target.dataset.experienceStage);
++            const relative = clamp((innerHeight * .78 - target.getBoundingClientRect().top) / (innerHeight * .48));
++            const chapter = index + relative;
++            wireMix = 1 - clamp((chapter - .7) / 1.15);
++            orbMix = particleMix = 0;
++            group.rotation.set(.10 + chapter * .11, -.37 + chapter * .38, -.18);
++            camera.position.set(0, .08, 6.3 - chapter * .20);
++        } else {
++            const blend = motion.matches ? 1 : 1 - Math.exp(-fromFrame / 95);
++            orbMix += ((form.value === 'orb' ? 1 : 0) - orbMix) * blend;
++            particleMix += ((form.value === 'particles' ? 1 : 0) - particleMix) * blend;
++            if (playing) spin += fromFrame * .00026 * Number(speed.value);
++            group.rotation.set(rx, ry + spin, -.18);
++            camera.position.set(0, .08, 5.85 / Number(zoom.value));
++        }
++        const metalOpacity = Math.max(0, 1 - Math.max(wireMix, orbMix, particleMix));
++        const show = (object, amount) => {
++            object.visible = amount > .012;
++            object.material.opacity = amount;
++        };
++        show(sculpture, metalOpacity);
++        show(orb, orbMix);
++        show(wire, wireMix);
++        show(particles, particleMix);
++        orb.scale.setScalar(.8 + orbMix * .2);
++        if (particles.visible && Math.abs(from - particleMix) > .001) {
++            from = particleMix;
++            const points = particlesGeometry.attributes.position.array;
++            for (let i = 0; i < points.length; i++) points[i] = start[i] + (spread[i] - start[i]) * from;
++            particlesGeometry.attributes.position.needsUpdate = true;
++        }
++    }
++
++    function refresh() {
++        if (!frame && !disposed && target && !document.hidden) frame = requestAnimationFrame(render);
++    }
++
++    function render(now) {
++        frame = 0;
++        if (!target || disposed || document.hidden) return;
++        const dt = last ? clamp(now - last, 0, 45) : 16.7;
++        const storytelling = target !== view;
++        if (last) slow = now - last > 26 ? slow + 1 : Math.max(0, slow - .25);
++        last = now;
++        if (slow >= 13 && resolution > .75) { resolution = Math.max(.75, Math.min(devicePixelRatio, resolution) - .14); slow = 0; }
++        if (canvas.parentElement !== target) target.append(canvas);
++        const w = Math.round(target.clientWidth * Math.min(devicePixelRatio, resolution));
++        const h = Math.round(target.clientHeight * Math.min(devicePixelRatio, resolution));
++        if (!(w && h)) return;
++        const keySize = w + 'x' + h;
++        if (size !== keySize) { size = keySize; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
++        update(dt, storytelling);
++        renderer.render(scene, camera);
++        canvas.hidden = false;
++        if (!storytelling && (playing || Math.abs(orbMix - Number(form.value === 'orb')) > .012
++            || Math.abs(particleMix - Number(form.value === 'particles')) > .012)) refresh();
++        else last = 0;
++    }
++
++    const observer = new IntersectionObserver(entries => {
++        entries.forEach(entry => visibility.set(entry.target, entry.intersectionRatio));
++        const next = (visibility.get(view) ?? 0) > .17 ? view :
++            !motion.matches && stages.find(stage => (visibility.get(stage) ?? 0) > .29);
++        if (next !== target) { target = next; last = 0; if (!target) canvas.hidden = true; }
++        refresh();
++    }, { threshold: [0, .18, .3, .6] });
++
++    function toggle(value) {
++        playing = value;
++        play.textContent = value ? 'Pause rotation' : 'Play rotation';
++        refresh();
++    }
++    controls.addEventListener('input', refresh);
++    play.addEventListener('click', () => toggle(!playing));
++    controls.querySelector('[data-lab-reset]').addEventListener('click', () => {
++        form.value = 'sculpture'; material.value = 'chrome'; lighting.value = 'warm';
++        zoom.value = 1; speed.value = 1; spin = 0; rx = .21; ry = -.31;
++        toggle(!motion.matches);
++    });
++    view.addEventListener('pointerdown', event => {
++        if (event.button !== 0) return;
++        drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
++        view.setPointerCapture(event.pointerId);
++    });
++    view.addEventListener('pointermove', event => {
++        if (drag?.id !== event.pointerId) return;
++        ry += (event.clientX - drag.x) * .012;
++        if (event.pointerType !== 'touch') rx = clamp(rx + (event.clientY - drag.y) * .009, -1.4, 1.4);
++        drag.x = event.clientX; drag.y = event.clientY;
++        refresh();
++    });
++    const release = event => { if (event.pointerId === drag?.id) drag = null; };
++    view.addEventListener('pointerup', release);
++    view.addEventListener('pointercancel', release);
++    view.addEventListener('keydown', event => {
++        const delta = { ArrowLeft: [0, -.12], ArrowRight: [0, .12], ArrowUp: [-.12, 0], ArrowDown: [.12, 0] }[event.key];
++        if (!delta || disposed) return;
++        event.preventDefault();
++        rx = clamp(rx + delta[0], -1.4, 1.4); ry += delta[1]; refresh();
++    });
++    const resize = new ResizeObserver(refresh);
++    for (const item of targets) { observer.observe(item); resize.observe(item); }
++    window.addEventListener('scroll', refresh, { passive: true });
++    document.addEventListener('visibilitychange', refresh);
++    motion.addEventListener('change', () => toggle(!motion.matches));
++    canvas.addEventListener('webglcontextlost', () => {
++        disposed = true;
++        cancelAnimationFrame(frame);
++        observer.disconnect(); resize.disconnect();
++        window.removeEventListener('scroll', refresh);
++        document.removeEventListener('visibilitychange', refresh);
++        canvas.hidden = true; controls.hidden = true; fallback.hidden = false;
++        view.classList.remove('exp-live');
++    }, { once: true });
++
++    // Upload the small geometry and compile all material variants before section entry.
++    camera.position.z = 6;
++    renderer.setSize(32, 32, false);
++    orb.visible = wire.visible = particles.visible = true;
++    renderer.render(scene, camera);
++    controls.hidden = false;
++    fallback.hidden = true;
++    view.classList.add('exp-live');
++    toggle(!motion.matches);
++}
+--- a/functions.php
++++ b/functions.php
+@@ -16,93 +16,101 @@
+     wp_enqueue_script('dan-ui', get_theme_file_uri('assets/js/ui.js'), [], $version, ['in_footer' => true, 'strategy' => 'defer']);
+     $about = dan_is_about();
+     $services = dan_is_services();
+-    if (!is_front_page() && !$about && !$services) {
+-        return;
+-    }
+-    wp_enqueue_script('dan-gsap', get_theme_file_uri('assets/vendor/gsap.min.js'), [], '3.13.0', true);
+-    wp_enqueue_script('dan-scroll-trigger', get_theme_file_uri('assets/vendor/ScrollTrigger.min.js'), ['dan-gsap'], '3.13.0', true);
+-    wp_enqueue_script('dan-editorial', get_theme_file_uri('assets/js/editorial.js'), ['dan-scroll-trigger'], $version, ['in_footer' => true, 'strategy' => 'defer']);
+-    if ($about) {
+-        wp_enqueue_style('dan-about', get_theme_file_uri('assets/about.css'), ['dan-editorial'], $version);
+-        wp_enqueue_script('dan-about', get_theme_file_uri('assets/js/about.js'), ['dan-editorial'], $version, ['in_footer' => true, 'strategy' => 'defer']);
+-        return;
+-    }
+-    if ($services) {
+-        wp_enqueue_style('dan-services', get_theme_file_uri('assets/services.css'), ['dan-editorial'], $version);
+-        wp_enqueue_script('dan-services', get_theme_file_uri('assets/js/services.js'), ['dan-editorial'], $version, ['in_footer' => true, 'strategy' => 'defer']);
+-        return;
+-    }
+-    wp_enqueue_script('dan-awakening', get_theme_file_uri('assets/js/awakening.js'), ['dan-scroll-trigger', 'dan-ui'], $version, ['in_footer' => true, 'strategy' => 'defer']);
+-});
+-
+-add_action('customize_register', function ($customize) {
+-    $customize->add_section('dan_awakening', ['title' => __('The Awakening', 'digital-amplify-next')]);
+-    $fields = [
+-        'eyebrow' => ['Eyebrow', 'Independent digital creative agency', 'sanitize_text_field'],
+-        'headline_first' => ['Headline, first line', 'Beyond the', 'sanitize_text_field'],
+-        'headline_second' => ['Headline, second line', 'Ordinary.', 'sanitize_text_field'],
+-        'description' => ['Supporting text', 'We design, build and amplify digital experiences that make brands impossible to ignore.', 'sanitize_textarea_field'],
+-        'project_url' => ['Start a Project URL', '', 'esc_url_raw'],
+-    ];
+-    foreach ($fields as $key => [$label, $default, $sanitize]) {
+-        $id = 'dan_' . $key;
+-        $customize->add_setting($id, ['default' => $default, 'sanitize_callback' => $sanitize]);
+-        $customize->add_control($id, ['section' => 'dan_awakening', 'label' => $label]);
+-    }
+-    foreach (['showreel' => ['Showreel', 'video'], 'poster' => ['Hero fallback image', 'image']] as $key => [$label, $type]) {
+-        $id = 'dan_' . $key;
+-        $customize->add_setting($id, ['sanitize_callback' => 'absint']);
+-        $customize->add_control(new WP_Customize_Media_Control($customize, $id, [
+-            'section' => 'dan_awakening', 'label' => $label, 'mime_type' => $type,
+-        ]));
+-    }
+-});
+-
+-function dan_page_url(string $slug): string
+-{
+-    $page = get_page_by_path($slug);
+-    return $page && $page->post_status === 'publish' ? get_permalink($page) : '';
+-}
+-
+-function dan_brand(): void
+-{
+-    if (has_custom_logo()) {
+-        the_custom_logo();
+-        return;
+-    }
+-    ?>
+-    <a class="brand" href="<?php echo esc_url(home_url('/')); ?>">
+-        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+-            <path fill="#FF5A1F" d="M2 21 20 3l5 5L7 26l-5 4zm14 1 11-11 4 5-10 10z"/>
+-        </svg>
+-        <span>Digital<br>Amplify</span>
+-    </a>
+-    <?php
+-}
+-
+-
+-function dan_creative_worlds(): array
+-{
+-    $worlds = [
+-        'creative-digital-experiences' => ['Creative Digital Experiences', 'Immersive installations, experimental interfaces and interactive environments that invite people to explore.'],
+-        'web-design-development' => ['Web Design & Development', 'Editorial design and responsive development that carry one coherent experience from desktop to mobile.'],
+-        'branding-identity' => ['Branding & Identity', 'Distinctive identity systems built to work across typography, packaging, social profiles and campaigns.'],
+-        '3d-motion' => ['3D & Motion Experiences', 'Sculptural forms, real-time 3D and motion that make a story tangible.'],
+-        'growth-marketing' => ['Growth Marketing', 'Campaign creative and audience planning that connect the brand to the people it needs to reach.'],
+-    ];
+-    foreach ($worlds as $slug => &$world) {
+-        $world[1] = get_theme_mod('dan_service_' . $slug, $world[1]) ?: $world[1];
+-    }
+-    unset($world);
+-    return $worlds;
+-}
+-require_once get_theme_file_path('portfolio-content.php');
+-
+-require_once get_theme_file_path('editorial-content.php');
+-require_once get_theme_file_path('inquiry.php');
+-
+-require_once get_theme_file_path('about-content.php');
+-
+-require_once get_theme_file_path('services-content.php');
+-
+-require_once get_theme_file_path('navigation.php');
++    $experience = dan_is_experience();
++    if (!is_front_page() && !$about && !$services && !$experience) {
++        return;
++    }
++    wp_enqueue_script('dan-gsap', get_theme_file_uri('assets/vendor/gsap.min.js'), [], '3.13.0', true);
++    wp_enqueue_script('dan-scroll-trigger', get_theme_file_uri('assets/vendor/ScrollTrigger.min.js'), ['dan-gsap'], '3.13.0', true);
++    wp_enqueue_script('dan-editorial', get_theme_file_uri('assets/js/editorial.js'), ['dan-scroll-trigger'], $version, ['in_footer' => true, 'strategy' => 'defer']);
++    if ($experience) {
++        wp_enqueue_style('dan-experience', get_theme_file_uri('assets/experience.css'), ['dan-editorial'], $version);
++        wp_enqueue_script('dan-experience', get_theme_file_uri('assets/js/experience.js'), ['dan-editorial'], $version, ['in_footer' => true, 'strategy' => 'defer']);
++        return;
++    }
++    if ($about) {
++        wp_enqueue_style('dan-about', get_theme_file_uri('assets/about.css'), ['dan-editorial'], $version);
++        wp_enqueue_script('dan-about', get_theme_file_uri('assets/js/about.js'), ['dan-editorial'], $version, ['in_footer' => true, 'strategy' => 'defer']);
++        return;
++    }
++    if ($services) {
++        wp_enqueue_style('dan-services', get_theme_file_uri('assets/services.css'), ['dan-editorial'], $version);
++        wp_enqueue_script('dan-services', get_theme_file_uri('assets/js/services.js'), ['dan-editorial'], $version, ['in_footer' => true, 'strategy' => 'defer']);
++        return;
++    }
++    wp_enqueue_script('dan-awakening', get_theme_file_uri('assets/js/awakening.js'), ['dan-scroll-trigger', 'dan-ui'], $version, ['in_footer' => true, 'strategy' => 'defer']);
++});
++
++add_action('customize_register', function ($customize) {
++    $customize->add_section('dan_awakening', ['title' => __('The Awakening', 'digital-amplify-next')]);
++    $fields = [
++        'eyebrow' => ['Eyebrow', 'Independent digital creative agency', 'sanitize_text_field'],
++        'headline_first' => ['Headline, first line', 'Beyond the', 'sanitize_text_field'],
++        'headline_second' => ['Headline, second line', 'Ordinary.', 'sanitize_text_field'],
++        'description' => ['Supporting text', 'We design, build and amplify digital experiences that make brands impossible to ignore.', 'sanitize_textarea_field'],
++        'project_url' => ['Start a Project URL', '', 'esc_url_raw'],
++    ];
++    foreach ($fields as $key => [$label, $default, $sanitize]) {
++        $id = 'dan_' . $key;
++        $customize->add_setting($id, ['default' => $default, 'sanitize_callback' => $sanitize]);
++        $customize->add_control($id, ['section' => 'dan_awakening', 'label' => $label]);
++    }
++    foreach (['showreel' => ['Showreel', 'video'], 'poster' => ['Hero fallback image', 'image']] as $key => [$label, $type]) {
++        $id = 'dan_' . $key;
++        $customize->add_setting($id, ['sanitize_callback' => 'absint']);
++        $customize->add_control(new WP_Customize_Media_Control($customize, $id, [
++            'section' => 'dan_awakening', 'label' => $label, 'mime_type' => $type,
++        ]));
++    }
++});
++
++function dan_page_url(string $slug): string
++{
++    $page = get_page_by_path($slug);
++    return $page && $page->post_status === 'publish' ? get_permalink($page) : '';
++}
++
++function dan_brand(): void
++{
++    if (has_custom_logo()) {
++        the_custom_logo();
++        return;
++    }
++    ?>
++    <a class="brand" href="<?php echo esc_url(home_url('/')); ?>">
++        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
++            <path fill="#FF5A1F" d="M2 21 20 3l5 5L7 26l-5 4zm14 1 11-11 4 5-10 10z"/>
++        </svg>
++        <span>Digital<br>Amplify</span>
++    </a>
++    <?php
++}
++
++
++function dan_creative_worlds(): array
++{
++    $worlds = [
++        'creative-digital-experiences' => ['Creative Digital Experiences', 'Immersive installations, experimental interfaces and interactive environments that invite people to explore.'],
++        'web-design-development' => ['Web Design & Development', 'Editorial design and responsive development that carry one coherent experience from desktop to mobile.'],
++        'branding-identity' => ['Branding & Identity', 'Distinctive identity systems built to work across typography, packaging, social profiles and campaigns.'],
++        '3d-motion' => ['3D & Motion Experiences', 'Sculptural forms, real-time 3D and motion that make a story tangible.'],
++        'growth-marketing' => ['Growth Marketing', 'Campaign creative and audience planning that connect the brand to the people it needs to reach.'],
++    ];
++    foreach ($worlds as $slug => &$world) {
++        $world[1] = get_theme_mod('dan_service_' . $slug, $world[1]) ?: $world[1];
++    }
++    unset($world);
++    return $worlds;
++}
++require_once get_theme_file_path('portfolio-content.php');
++
++require_once get_theme_file_path('editorial-content.php');
++require_once get_theme_file_path('inquiry.php');
++
++require_once get_theme_file_path('about-content.php');
++
++require_once get_theme_file_path('services-content.php');
++
++require_once get_theme_file_path('navigation.php');
++
++require_once get_theme_file_path('experience-content.php');
+--- a/services-content.php
++++ b/services-content.php
+@@ -39,6 +39,9 @@
+     if (!$page || $page->post_status !== 'publish') {
+         return '';
+     }
++    if ($page->post_name === 'creative-digital-experiences' && is_readable(get_theme_file_path('page-experience.php'))) {
++        return get_permalink($page);
++    }
+     $copy = trim(wp_strip_all_tags($page->post_content));
+     $placeholder = 'We combine thoughtful strategy, creative direction and technical execution to build digital experiences tailored to your goals.';
+     return ($copy !== '' && $copy !== $placeholder) ? get_permalink($page) : '';
+--- a/style.css
++++ b/style.css
+@@ -1,7 +1,7 @@
+ /*
+ Theme Name: Digital Amplify Next
+ Description: Digital Amplify's Beyond Ordinary cinematic WordPress theme.
+-Version: 0.7.3
++Version: 0.7.4
+ Requires at least: 6.5
+ Requires PHP: 7.4
+ Text Domain: digital-amplify-next
+--- a/README.txt
++++ b/README.txt
+@@ -215,3 +215,26 @@
+ and illustrative campaign. These visuals are fictional. Runtime screens use
+ original canvas typography over the generated architectural artwork. The
+ small-screen and reduced-motion layouts retain the full editorial content.
++Phase 7.3 — Beyond the Screen
++
++The published Creative Digital Experiences record (local ID 14) uses
++page-creative-digital-experiences.php to load page-experience.php.
++Its editor content remains in place. The primary menu and shared service
++resolver link to this implemented page. The other individual service pages
++have not been developed in this phase.
++
++Appearance > Customize > Creative Digital Experiences edits the hero,
++capability copy, featured concept, technology text, FAQ questions and
++answers, related destinations, and closing CTA. Pages > Creative Digital
++Experiences still edits the preserved WordPress page body.
++
++The wide generated hero depicts a chrome helix against a curved orange
++display. The service contact sheet depicts a projected architectural site,
++a configurator, a contour-line installation and generative titanium art.
++Their desktop and mobile derivatives are named experience-*.webp.
++
++The hero camera move is image-based. One shared Three.js canvas moves
++between the Lab and the Imagine / Experiment / Experience story. The Lab
++uses PBR materials, a small reflection texture, three selectable light
++presets, a procedural metal braid, a solid orb and deterministic particles.
++The reduced-motion variant starts paused and skips the live story.

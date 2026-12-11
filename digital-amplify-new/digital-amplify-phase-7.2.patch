@@ -1,0 +1,925 @@
+--- /dev/null
++++ b/page-services.php
+@@ -0,0 +1,110 @@
++<?php
++/**
++ * Template Name: Everything Connected
++ * Template Post Type: page
++ */
++get_header();
++$services = dan_services_data();
++$worlds = dan_creative_worlds();
++$hero = wp_get_attachment_image_url((int) get_theme_mod('dan_services_hero_image'), 'full');
++$cta = get_theme_mod('dan_services_cta_url') ?: get_theme_mod('dan_project_url') ?: home_url('/#project-inquiry');
++?>
++<main id="main" class="services-page">
++    <section class="services-opening" aria-labelledby="services-title">
++        <div class="services-stage" data-services-stage>
++            <picture class="services-stage-image">
++                <?php if (!$hero) { ?>
++                    <source media="(max-width: 650px)" srcset="<?php echo esc_url(get_theme_file_uri('assets/media/services-hero-mobile.webp')); ?>">
++                <?php } ?>
++                <img src="<?php echo esc_url($hero ?: get_theme_file_uri('assets/media/services-hero.webp')); ?>" alt="" fetchpriority="high" decoding="async">
++            </picture>
++            <?php if (!$hero) { ?><canvas class="services-canvas" aria-hidden="true" hidden></canvas><?php } ?>
++            <div class="services-hero-copy">
++                <p class="ed-kicker"><span>Digital Amplify</span> / Our capabilities</p>
++                <h1 id="services-title"><span><?php echo esc_html(dan_services_copy('hero_first')); ?></span><span><?php echo esc_html(dan_services_copy('hero_second')); ?></span></h1>
++                <p><?php echo esc_html(dan_services_copy('intro')); ?></p>
++                <p class="services-disciplines"><?php echo esc_html(dan_services_copy('disciplines')); ?></p>
++            </div>
++            <a class="services-explore" href="#service-creative-digital-experiences"><span aria-hidden="true">↓</span> Explore capabilities</a>
++        </div>
++    </section>
++
++    <?php while (have_posts()) { the_post(); if (trim(get_the_content()) !== '') { ?>
++        <div class="services-editor-content"><?php the_content(); ?></div>
++    <?php } } ?>
++
++    <div class="services-journey ed-section">
++        <nav class="services-index" aria-label="Jump to a service">
++            <p class="ed-kicker">Capabilities</p>
++            <?php $i = 0; foreach ($services as $slug => $data) { ?>
++                <a href="#service-<?php echo esc_attr($slug); ?>"><span><?php echo esc_html(sprintf('%02d', ++$i)); ?></span> <?php echo esc_html(get_theme_mod('dan_services_' . $slug . '_title', $worlds[$slug][0])); ?></a>
++            <?php } ?>
++        </nav>
++        <div class="process-flow">
++            <ol class="process-stages services-list" data-process>
++                <?php $i = 0; foreach ($services as $slug => [$headline, $default_image, $subservices]) {
++                    $title = get_theme_mod('dan_services_' . $slug . '_title', $worlds[$slug][0]);
++                    $description = get_theme_mod('dan_services_' . $slug . '_description') ?: $worlds[$slug][1];
++                    $image = (int) get_theme_mod('dan_services_' . $slug . '_image');
++                    $video = (string) get_theme_mod('dan_services_' . $slug . '_video');
++                    $video_path = wp_parse_url($video, PHP_URL_PATH) ?: '';
++                    $detail = dan_service_detail_url($slug);
++                    $demo = !$image && in_array($slug, ['web-design-development', '3d-motion'], true);
++                    ?>
++                    <li class="process-stage service-article" id="service-<?php echo esc_attr($slug); ?>" tabindex="-1">
++                        <div class="process-copy">
++                            <p class="ed-kicker"><span class="process-number"><?php echo esc_html(sprintf('%02d', ++$i)); ?></span> / <?php echo esc_html($title); ?></p>
++                            <h2><?php echo esc_html(get_theme_mod('dan_services_' . $slug . '_headline', $headline)); ?></h2>
++                            <p class="service-description"><?php echo esc_html($description); ?></p>
++                            <a class="ed-text-link" href="<?php echo esc_url($detail ?: '#scope-' . $slug); ?>">Explore Service <span aria-hidden="true">↗</span></a>
++                        </div>
++                        <span class="process-node" aria-hidden="true"></span>
++                        <figure class="process-media service-visual" <?php if ($demo) { ?>data-service-demo="<?php echo esc_attr($slug); ?>"<?php } ?>>
++                            <?php dan_editorial_image($image ?: $default_image, '', '(max-width: 700px) 88vw, 43vw'); ?>
++                            <?php if (preg_match('/\.(mp4|webm)$/i', $video_path)) { ?>
++                                <video controls playsinline preload="none" aria-label="<?php echo esc_attr($title . ' preview'); ?>" src="<?php echo esc_url($video); ?>"></video>
++                            <?php } ?>
++                            <?php if (!$image) { ?><figcaption><?php echo esc_html($slug === 'growth-marketing' ? 'Campaign concept / Illustrative planning, no results data' : 'Studio concept / Illustrative work'); ?></figcaption><?php } ?>
++                        </figure>
++                        <div class="service-scope" id="scope-<?php echo esc_attr($slug); ?>" tabindex="-1">
++                            <ul aria-label="<?php echo esc_attr($title . ' capabilities'); ?>">
++                                <?php foreach ($subservices as $key => $label) {
++                                    $link = dan_subservice_url($slug, $key, (string) get_theme_mod('dan_services_' . $key . '_link'));
++                                    ?><li id="capability-<?php echo esc_attr($key); ?>"><?php if ($link) { ?><a href="<?php echo esc_url($link); ?>"><?php echo esc_html($label); ?> <span aria-hidden="true">↗</span></a><?php } else { ?><?php echo esc_html($label); ?><?php } ?></li>
++                                <?php } ?>
++                            </ul>
++                        </div>
++                    </li>
++                <?php } ?>
++            </ol>
++        </div>
++    </div>
++
++    <section class="ed-section connected-work" aria-labelledby="connected-title">
++        <p class="ed-kicker"><span>06</span> / Connected capabilities</p>
++        <h2 class="ed-title ed-mask" id="connected-title"><span><b>One idea.</b></span><span><b>Many disciplines.</b></span></h2>
++        <div class="connected-grid">
++            <ol data-chain>
++                <?php foreach ([
++                    'Strategy' => 'Set the direction and define the audience.',
++                    'Branding' => 'Give the idea a recognizable identity.',
++                    'Design' => 'Shape how people see and use the experience.',
++                    'Development' => 'Build a responsive, accessible interface.',
++                    'Motion' => 'Direct attention through pacing and movement.',
++                    'Growth' => 'Plan how the campaign will reach its audience.',
++                ] as $name => $copy) { ?><li><strong><?php echo esc_html($name); ?></strong><span><?php echo esc_html($copy); ?></span></li><?php } ?>
++            </ol>
++            <figure class="ed-reveal"><?php dan_editorial_image('services-growth'); ?></figure>
++        </div>
++    </section>
++
++    <section class="ed-section services-close" aria-labelledby="services-cta-title" data-contact>
++        <div class="contact-lead">
++            <div><p class="ed-kicker">Digital Amplify / Start a conversation</p>
++                <h2 class="ed-title ed-mask" id="services-cta-title"><span><b><?php echo esc_html(dan_services_copy('cta_first')); ?></b></span><span><b><?php echo esc_html(dan_services_copy('cta_second')); ?></b></span></h2>
++            </div>
++            <a class="contact-cta" data-magnetic href="<?php echo esc_url($cta); ?>"><?php echo esc_html(dan_services_copy('cta_label')); ?> <span aria-hidden="true">↗</span></a>
++        </div>
++    </section>
++</main>
++<?php get_footer(); ?>
+--- /dev/null
++++ b/services-content.php
+@@ -0,0 +1,109 @@
++<?php
++defined('ABSPATH') || exit;
++
++function dan_is_services(): bool
++{
++    return is_page('services') || is_page_template('page-services.php');
++}
++
++function dan_services_data(): array
++{
++    return [
++        'creative-digital-experiences' => ['Beyond the screen.', 'services-experience', [
++            'immersive-websites' => 'Immersive websites', 'interactive-digital-experiences' => 'Interactive digital experiences',
++            'creative-technology' => 'Creative technology', 'experimental-interfaces' => 'Experimental interfaces', 'digital-installations' => 'Digital installations',
++        ]],
++        'web-design-development' => ['Built differently.', 'services-web', [
++            'wordpress-development' => 'WordPress Development', 'shopify-development' => 'Shopify Development', 'e-commerce-development' => 'E-Commerce Development',
++            'custom-web-development' => 'Custom Web Development', 'responsive-web-design' => 'Responsive Web Design', 'website-maintenance-support' => 'Website Maintenance & Support',
++        ]],
++        'branding-identity' => ['Impossible to ignore.', 'services-brand', [
++            'brand-strategy' => 'Brand strategy', 'visual-identity' => 'Visual identity', 'graphic-design' => 'Graphic designing',
++            'logo-design' => 'Logo design', 'packaging-design' => 'Packaging design', 'social-media-design' => 'Social media design',
++        ]],
++        '3d-motion' => ['Make imagination move.', 'services-motion', [
++            '3d-visualization' => '3D visualization', 'motion-graphics' => 'Motion graphics', 'product-animation' => 'Product animation',
++            'interactive-webgl' => 'Interactive WebGL experiences', 'cinematic-animation' => 'Cinematic animation',
++        ]],
++        'growth-marketing' => ['Creativity meets impact.', 'services-growth', [
++            'digital-marketing-strategy' => 'Digital marketing strategy', 'social-media-management' => 'Social media management',
++            'social-media-advertising' => 'Social media advertising', 'search-engine-optimization' => 'Search engine optimization',
++            'paid-advertising' => 'Paid advertising', 'campaign-development' => 'Campaign development',
++        ]],
++    ];
++}
++
++function dan_service_detail_url(string $path): string
++{
++    $page = get_page_by_path($path);
++    if (!$page || $page->post_status !== 'publish') {
++        return '';
++    }
++    $copy = trim(wp_strip_all_tags($page->post_content));
++    $placeholder = 'We combine thoughtful strategy, creative direction and technical execution to build digital experiences tailored to your goals.';
++    return ($copy !== '' && $copy !== $placeholder) ? get_permalink($page) : '';
++}
++
++function dan_service_url(string $slug): string
++{
++    $base = dan_page_url('services');
++    return dan_service_detail_url($slug) ?: ($base ? $base . '#service-' . $slug : home_url('/#service-' . $slug));
++}
++
++function dan_subservice_url(string $parent, string $key, string $configured): string
++{
++    return $configured ?: dan_service_detail_url('services/' . $parent . '/' . $key)
++        ?: dan_service_detail_url($parent . '/' . $key) ?: dan_service_detail_url($key);
++}
++
++function dan_services_fields(): array
++{
++    return [
++        'hero_first' => ['Hero first line', 'Everything'],
++        'hero_second' => ['Hero second line', 'Connected.'],
++        'intro' => ['Hero supporting copy', 'Five creative disciplines. One extraordinary digital ecosystem.'],
++        'disciplines' => ['Hero caption', 'Design. Technology. Creativity. Growth.'],
++        'cta_first' => ['Closing first line', 'Your next big idea'],
++        'cta_second' => ['Closing second line', 'Starts here.'],
++        'cta_label' => ['Closing link label', 'Start a Project'],
++    ];
++}
++
++function dan_services_copy(string $key): string
++{
++    $fields = dan_services_fields();
++    return (string) get_theme_mod('dan_services_' . $key, $fields[$key][1]);
++}
++
++add_action('customize_register', static function ($customize): void {
++    $customize->add_section('dan_services', ['title' => 'Services / Everything Connected']);
++    $text = static function (string $key, string $label, string $default, string $type = 'text') use ($customize): void {
++        $id = 'dan_services_' . $key;
++        $sanitize = ['url' => 'esc_url_raw', 'textarea' => 'sanitize_textarea_field'][$type] ?? 'sanitize_text_field';
++        $customize->add_setting($id, ['default' => $default, 'sanitize_callback' => $sanitize]);
++        $customize->add_control($id, ['section' => 'dan_services', 'label' => $label, 'type' => $type]);
++    };
++    $image = static function (string $key, string $label) use ($customize): void {
++        $id = 'dan_services_' . $key;
++        $customize->add_setting($id, ['sanitize_callback' => 'absint']);
++        $customize->add_control(new WP_Customize_Media_Control($customize, $id, [
++            'section' => 'dan_services', 'label' => $label, 'mime_type' => 'image',
++        ]));
++    };
++    foreach (dan_services_fields() as $key => [$label, $default]) {
++        $text($key, $label, $default);
++    }
++    $image('hero_image', 'Hero artwork');
++    $text('cta_url', 'Closing CTA destination', '', 'url');
++    foreach (dan_services_data() as $slug => [$headline, , $subs]) {
++        $title = dan_creative_worlds()[$slug][0];
++        $text($slug . '_title', $title . ' / Name', $title);
++        $text($slug . '_headline', $title . ' / Headline', $headline);
++        $text($slug . '_description', $title . ' / Description', '', 'textarea');
++        $text($slug . '_video', $title . ' / MP4 or WebM URL', '', 'url');
++        $image($slug . '_image', $title . ' / Artwork');
++        foreach ($subs as $key => $label) {
++            $text($key . '_link', $label . ' / Destination', '', 'url');
++        }
++    }
++});
+--- /dev/null
++++ b/assets/services.css
+@@ -0,0 +1,74 @@
++.services-page{overflow:clip}
++.services-opening{min-height:100svh}
++.services-stage{height:100svh;min-height:520px;position:relative;isolation:isolate;overflow:hidden;background:#080808}
++.services-opening.is-animated{height:151svh}
++.services-opening.is-animated .services-stage{position:sticky;top:var(--bar)}
++.services-stage-image,.services-stage-image img,.services-stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
++.services-stage-image{z-index:-3}
++.services-stage canvas{z-index:-2}
++.services-stage::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#080808b0 0%,#08080852 42%,transparent 74%),linear-gradient(0deg,#080808c2,transparent 29%)}
++.services-hero-copy{position:absolute;left:var(--gutter);right:var(--gutter);top:49%;translate:0 -33%;pointer-events:none}
++.services-hero-copy h1{font-size:clamp(3rem,9.4vw,10.5rem);font-weight:700;line-height:.87;letter-spacing:-.075em;text-transform:uppercase;margin:0}
++.services-hero-copy h1 span{display:block}
++.services-hero-copy h1 span:last-child,.services-hero-copy .ed-kicker span{color:var(--orange)}
++.services-hero-copy>p:not(.ed-kicker){max-width:31ch;font-size:clamp(1rem,1.55vw,1.35rem);margin:1.35rem 0 0}
++.services-hero-copy .services-disciplines{color:var(--silver);font-size:clamp(.71rem,1vw,.92rem)!important;letter-spacing:.07em}
++.services-explore{position:absolute;left:var(--gutter);bottom:clamp(20px,5vh,52px);display:flex;gap:.8rem;align-items:center;font-size:.8rem}
++.services-explore span{display:grid;place-items:center;width:40px;height:40px;border:1px solid #ff5a1f88;border-radius:50%;color:var(--orange)}
++.services-editor-content{margin:3rem auto 0;padding-inline:var(--gutter);max-width:1780px;color:var(--silver);font-size:clamp(1.2rem,2vw,2.1rem)}
++.services-editor-content p{margin:0}
++.services-journey{display:grid;grid-template-columns:minmax(152px,.25fr) minmax(0,1fr);gap:clamp(1rem,4.4vw,6rem);align-items:start;padding-top:clamp(3rem,7vw,7rem)}
++.services-index{position:sticky;top:clamp(25px,18vh,200px);border-top:1px solid #ffffff3a;padding-top:1rem}
++.services-index a{display:grid;grid-template-columns:3ch 1fr;gap:.55rem;padding:.6rem 0;color:var(--silver);font-size:.82rem;font-weight:600;line-height:1.25}
++.services-index a span{color:var(--orange)}
++.services-index a[aria-current],.services-index a:hover{color:var(--white)}
++.services-index a[aria-current]::after{content:'';grid-column:2;height:1px;background:var(--orange);width:25px}
++.services-list .service-article{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:1rem clamp(3rem,9vw,9rem);padding:clamp(2rem,5vw,6rem) 0;scroll-margin-top:30px}
++.services-list .service-article:first-child{padding-top:0}
++.services-list .service-article:nth-child(even){grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
++.service-article .process-copy{padding:0}
++.service-article .process-copy h2{margin:.15em 0 .25em;font-weight:700;line-height:.96;letter-spacing:-.074em;font-size:clamp(2.45rem,5.3vw,6.65rem)}
++.service-article .process-copy .ed-kicker{color:var(--silver);font-size:.69rem;letter-spacing:.11em}
++.service-article .process-number{font-size:inherit}
++.service-description{margin:0 0 1.05rem!important}
++.service-visual{aspect-ratio:1.38}
++.service-article:first-child .service-visual,.service-article:last-child .service-visual{aspect-ratio:1.58}
++.service-visual figcaption{position:absolute;inset:auto auto .5rem .5rem;padding:.25rem .4rem;background:#080808dc;font-size:.6rem;color:#f5f5f0}
++.service-visual video{z-index:3;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#080808}
++.service-visual canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
++.service-scope{grid-column:1/-1;border-top:1px solid #ffffff38;position:relative;z-index:1;padding-top:.65rem;scroll-margin-top:24px}
++.service-scope ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem 1.1rem;color:var(--silver);font-size:.81rem}
++.service-scope a{color:var(--orange)}
++.connected-work,.services-close{border-top:1px solid #ffffff25}
++.connected-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(1rem,6vw,6rem);align-items:center;margin-top:clamp(2rem,4vw,5rem)}
++.connected-grid ol{list-style:none;padding:0 0 0 1.4rem;margin:0;border-left:1px solid var(--orange)}
++.connected-grid li{position:relative;margin:0 0 1rem}
++.connected-grid li:last-child{margin-bottom:0}
++.connected-grid li::before{content:'';position:absolute;left:calc(-1.4rem - 4px);top:.75rem;background:var(--orange);width:7px;height:7px;border-radius:50%}
++.connected-grid strong{display:block;font-size:clamp(1.15rem,2.5vw,2.4rem);line-height:1.04;letter-spacing:-.05em}
++.connected-grid li span{color:var(--silver);font-size:.88rem}
++.connected-grid figure{margin:0}
++.connected-grid img{width:100%;display:block;height:auto}
++.services-close{background:#101010}
++.services-close .contact-lead .ed-title{font-size:clamp(2.8rem,7.8vw,8rem)}
++@media(max-width:800px){
++    .services-journey{display:block}
++    .services-index{position:static;display:flex;gap:.45rem 1rem;flex-wrap:wrap;margin-bottom:2.4rem}
++    .services-index .ed-kicker{width:100%;margin-bottom:.15rem}
++}
++@media(max-width:650px){
++    .services-stage-image img{object-position:center 25%}
++    .services-stage::after{background:linear-gradient(0deg,#080808 0%,#080808b9 40%,transparent 77%)}
++    .services-hero-copy{top:auto;bottom:105px;translate:none}
++    .services-hero-copy h1{font-size:clamp(2.8rem,12.8vw,5rem)}
++    .services-list .service-article,.services-list .service-article:nth-child(even){grid-template-columns:1fr;gap:.8rem;padding:1.25rem 0 2rem 20px}
++    .services-list .service-article:nth-child(even) .process-copy,.services-list .service-article:nth-child(even) .process-media{grid-row:auto}
++    .connected-grid{grid-template-columns:1fr}
++    .services-close .contact-lead .ed-title{font-size:clamp(2.2rem,10.6vw,4.3rem)}
++}
++
++.services-list .process-stage:nth-child(even) .process-media{grid-row:1}
++@media(max-width:650px){.services-list .process-stage:nth-child(even) .process-media{grid-row:auto}}
++
++.service-visual canvas{z-index:1}
++.service-visual figcaption{z-index:2}
+--- /dev/null
++++ b/assets/js/services.js
+@@ -0,0 +1,41 @@
++(() => {
++    const stage = document.querySelector('[data-services-stage]');
++    const index = document.querySelector('.services-index');
++    if (!stage || !index) return;
++    const links = [...index.querySelectorAll('a[href^="#"]')];
++    const targets = links.map(link => document.getElementById(link.hash.slice(1)));
++    let active;
++    let queued = 0;
++    const findActive = () => {
++        queued = 0;
++        const threshold = innerHeight * 0.48;
++        let next = targets[0];
++        for (const target of targets) if (target.getBoundingClientRect().top <= threshold) next = target;
++        if (next === active) return;
++        active = next;
++        links.forEach((link, i) => {
++            if (targets[i] === active) link.setAttribute('aria-current', 'location');
++            else link.removeAttribute('aria-current');
++        });
++    };
++    const queue = () => { if (!queued) queued = requestAnimationFrame(findActive); };
++    const focusHash = () => {
++        const target = targets.find(item => '#' + item.id === location.hash);
++        if (target) target.focus({ preventScroll: true });
++        queue();
++    };
++    addEventListener('scroll', queue, { passive: true });
++    addEventListener('resize', queue, { passive: true });
++    addEventListener('hashchange', focusHash);
++    focusHash();
++    const scope = window.gsap?.matchMedia();
++    scope?.add('(min-width: 801px) and (prefers-reduced-motion: no-preference)', () => {
++        let disposed = false;
++        let instance;
++        import('./services-scene.js').then(({ mountServices }) => !disposed && mountServices(stage)).then(result => {
++            if (disposed) result?.destroy();
++            else instance = result;
++        }).catch(() => {});
++        return () => { disposed = true; instance?.destroy(); };
++    });
++})();
+--- /dev/null
++++ b/assets/js/services-scene.js
+@@ -0,0 +1,314 @@
++import {
++    AmbientLight, BufferGeometry, CanvasTexture, CatmullRomCurve3, Color, DirectionalLight,
++    ExtrudeGeometry, Group, Line, LineBasicMaterial, Mesh, MeshBasicMaterial, MeshStandardMaterial,
++    PerspectiveCamera, PlaneGeometry, PMREMGenerator, Scene, Shape, SRGBColorSpace, Texture,
++    TubeGeometry, Vector3, WebGLRenderer
++} from '../vendor/three.module.js';
++
++const W = 1672, H = 941, aspect = W / H;
++const clamp = x => Math.max(0, Math.min(1, x));
++const ease = (p, a, b) => {
++    const t = clamp((p - a) / (b - a));
++    return t * t * (3 - 2 * t);
++};
++const silhouettes = [
++    [[578,186,273,417], 'M 0 190 Q 4 91 48 43 Q 85 5 153 9 L 213 5 Q 246 5 254 44 L 263 88 L 238 125 L 211 183 L 211 262 L 228 315 L 259 338 Q 258 388 230 409 L 142 411 Q 27 407 4 250 L 0 214 L 111 204 L 111 192 Z'],
++    [[781,217,306,363], 'M 0 180 Q 0 73 57 60 L 88 29 Q 112 1 154 2 L 248 7 Q 270 10 285 56 L 303 114 L 303 218 L 281 298 Q 264 345 225 350 L 127 357 Q 49 356 17 292 Q 0 260 0 180 Z'],
++    [[1042,222,212,348], 'M 12 48 Q 37 2 76 2 L 117 1 Q 168 7 195 61 Q 210 102 209 180 Q 208 267 180 308 Q 161 340 115 344 Q 51 348 25 300 L 5 261 L 8 234 L 22 204 L 31 163 L 27 105 Z'],
++    [[1221,217,204,360], 'M 10 61 Q 30 4 84 3 L 122 3 Q 194 21 200 109 L 200 231 Q 186 318 141 343 L 89 354 Q 38 356 8 298 L 3 272 Q 32 229 35 164 Q 35 111 10 61 Z'],
++    [[1391,187,250,411], 'M 1 76 Q 19 6 53 4 L 139 7 Q 202 13 225 75 Q 243 128 247 195 L 156 218 L 246 215 Q 237 312 204 365 Q 181 402 144 407 L 60 407 Q 20 408 2 354 L 13 294 Q 35 258 35 186 Q 35 109 1 76 Z'],
++];
++
++function load(url) {
++    const image = new Image();
++    image.src = url;
++    return image.decode().then(() => image);
++}
++
++function artTexture(image) {
++    const texture = new Texture(image);
++    texture.colorSpace = SRGBColorSpace;
++    texture.needsUpdate = true;
++    return texture;
++}
++
++function canvasArt(w, h, paint) {
++    const canvas = Object.assign(document.createElement('canvas'), { width: w, height: h });
++    paint(canvas.getContext('2d'), w, h);
++    const texture = new CanvasTexture(canvas);
++    texture.colorSpace = SRGBColorSpace;
++    return texture;
++}
++
++function makeHero(original, clean) {
++    const scene = new Scene();
++    const camera = new PerspectiveCamera(44, aspect, .1, 40);
++    scene.background = artTexture(clean);
++    const depth = 7.5;
++    const height = depth * Math.tan(22 * Math.PI / 180) * 2;
++    const width = height * aspect;
++    const axis = new Group();
++    scene.add(axis);
++    const parts = silhouettes.map(([[x, y, w, h], path], i) => {
++        const texture = canvasArt(w, h, ctx => {
++            ctx.clip(new Path2D(path));
++            ctx.drawImage(original, -x, -y, W, H);
++        });
++        const d = 1 + i * 0.001;
++        const object = new Mesh(new PlaneGeometry(w / W * width * d, h / H * height * d),
++            new MeshBasicMaterial({ map: texture, transparent: true, alphaTest: .08, depthWrite: false }));
++        const home = new Vector3(((x + w / 2) / W - .5) * width * d, (.5 - (y + h / 2) / H) * height * d, -depth * d);
++        object.renderOrder = i === 1 ? 8 : i + 1;
++        axis.add(object);
++        return { object, home };
++    });
++    const ends = parts.map(({ home }) => home.clone());
++    const wire = new Line(new BufferGeometry().setFromPoints(ends), new LineBasicMaterial({ color: 0xff652e, transparent: true, opacity: 0, depthWrite: false }));
++    wire.renderOrder = 0;
++    scene.add(wire);
++    return { scene, camera, update(p) {
++        const pull = ease(p, 0.16, 0.95);
++        camera.position.set(pull * 1.54, -pull * 0.05, -pull * 0.84);
++        parts.forEach(({ object, home }, i) => {
++            object.position.copy(home);
++            object.position.x += (i - 2) * pull * .24;
++            object.position.y += [0.17, -0.35, 0.28, -0.22, 0.20][i] * pull;
++            object.position.z += pull * [0.35, .12, -.05, -.16, -.27][i];
++            object.rotation.y = (i - 2) * pull * .047;
++            wire.geometry.attributes.position.setXYZ(i, object.position.x, object.position.y, object.position.z - .08);
++        });
++        wire.geometry.attributes.position.needsUpdate = true;
++        wire.material.opacity = .68 * ease(p, .44, .84);
++    } };
++}
++
++function setLights(scene, renderer) {
++    const studio = new Scene();
++    studio.background = new Color(0x26262c);
++    const softbox = new Mesh(new PlaneGeometry(9, 5), new MeshBasicMaterial({ color: new Color(2.5, 2.3, 2.05), side: 2 }));
++    softbox.position.set(-4, 4, 2);
++    softbox.lookAt(0, 0, 0);
++    studio.add(softbox);
++    const amber = new Mesh(new PlaneGeometry(5, 4), new MeshBasicMaterial({ color: new Color(1.7, .44, .12), side: 2 }));
++    amber.position.set(4, -1, -3);
++    amber.lookAt(0, 0, 0);
++    studio.add(amber);
++    const pmrem = new PMREMGenerator(renderer);
++    const env = pmrem.fromScene(studio, .08, .1, 25, { size: 64 });
++    pmrem.dispose();
++    [softbox, amber].forEach(mesh => { mesh.geometry.dispose(); mesh.material.dispose(); });
++    scene.environment = env.texture;
++    const light = new DirectionalLight(0xffad7a, 2.1);
++    light.position.set(4, 2, 5);
++    scene.add(light, new AmbientLight(0x9cabc9, .7));
++    return env;
++}
++
++function body(w, h, d, material) {
++    const r = Math.min(d * .22, .041);
++    const shape = new Shape();
++    const x = w / 2 - r, y = h / 2 - r;
++    shape.moveTo(-x, -y); shape.lineTo(x, -y); shape.lineTo(x, y); shape.lineTo(-x, y); shape.closePath();
++    const geometry = new ExtrudeGeometry(shape, { depth: d - 2 * r, bevelThickness: r, bevelSize: r, bevelSegments: 2, steps: 1 });
++    geometry.translate(0, 0, -d / 2 + r);
++    return new Mesh(geometry, material);
++}
++
++function screenImage(image, phone, mode) {
++    return canvasArt(phone ? 300 : 640, phone ? 560 : 365, (ctx, w, h) => {
++        if (mode !== 'type') {
++            ctx.fillStyle = '#17191c'; ctx.fillRect(0, 0, w, h);
++            ctx.drawImage(image, 0, h * .17, w, h * .83);
++            ctx.fillStyle = '#08080872'; ctx.fillRect(0, 0, w, h);
++        }
++        if (mode !== 'image') {
++            ctx.fillStyle = '#f5f5f0'; ctx.font = '600 20px Space Grotesk, Arial';
++            ctx.fillText('F O R M A', 22, 36);
++            ctx.font = '700 ' + (phone ? 36 : 49) + 'px Space Grotesk, Arial';
++            ctx.fillText('Architecture', 22, h * .55);
++            ctx.fillText('in motion.', 22, h * .69);
++            ctx.fillStyle = '#ff5a1f'; ctx.fillRect(23, h * .78, 28, 3);
++        }
++    });
++}
++
++function makeDevices(scene, image, metal) {
++    const devices = [
++        [4.25, 2.36, .15, .12, .47, -.32, -.16],
++        [2.76, 1.64, .12, -1.81, -.78, .30, .25],
++        [.89, 1.66, .12, 2.03, -.58, .79, -.19]
++    ].map(([w, h, d, x, y, z, yaw], i) => {
++        const rig = new Group();
++        rig.add(body(w, h, d, metal));
++        const planes = ['image', 'type'].map(mode => {
++            const plane = new Mesh(new PlaneGeometry(w - .13, h - .13),
++                new MeshBasicMaterial({ map: screenImage(image, i === 2, mode), transparent: mode === 'type', alphaTest: .035, depthWrite: mode !== 'type' }));
++            rig.add(plane);
++            return plane;
++        });
++        if (i === 0) {
++            const foot = body(.84, .65, .13, metal); foot.position.set(0, -1.45, -.22); rig.add(foot);
++        }
++        if (i === 1) {
++            const deck = body(w, 1.38, .095, metal); deck.rotation.x = -Math.PI / 2; deck.position.set(0, -h / 2, .62); rig.add(deck);
++            const keyMap = canvasArt(320, 154, ctx => {
++                ctx.fillStyle = '#1b1b20'; ctx.fillRect(0, 0, 320, 154); ctx.fillStyle = '#45454b';
++                for (let j = 0; j < 56; j++) ctx.fillRect(6 + j % 14 * 22, 8 + Math.floor(j / 14) * 28, 17, 21);
++            });
++            const keys = new Mesh(new PlaneGeometry(2.42, .84), new MeshBasicMaterial({ map: keyMap }));
++            keys.rotation.x = -Math.PI / 2; keys.position.set(0, -h / 2 + .053, .54); rig.add(keys);
++        }
++        scene.add(rig);
++        return { rig, planes, x, y, z, yaw, d };
++    });
++    return p => devices.forEach(({ rig, planes, x, y, z, yaw, d }, i) => {
++        const a = ease(p, .08 + i * .08, .74 + i * .05);
++        rig.position.set(x * (1.18 - a * .18), y - (1 - a) * .34, z - (1 - a) * (i * .5 + .3));
++        rig.rotation.set(-.06, yaw + (1 - a) * .27, 0);
++        planes[0].position.set(0, 0, d / 2 + .009 + (1 - a) * .22);
++        planes[1].position.set((1 - a) * .34, (1 - a) * .50, d / 2 + .015 + (1 - a) * .68);
++    });
++}
++
++function makeMotion(scene, metal) {
++    const ribbon = new Group();
++    for (let i = 0; i < 3; i++) {
++        const points = Array.from({ length: 80 }, (_, j) => {
++            const t = j * Math.PI * 2 / 80;
++            const r = 1.12 + .38 * Math.cos(t * 3 + i * .62);
++            return new Vector3(Math.cos(t + i * .20) * r, Math.sin(t) * (.82 + i * .11), .48 * Math.sin(t * 3 + i * .61));
++        });
++        const geometry = new TubeGeometry(new CatmullRomCurve3(points, true), 80, .073 + i * .019, 8, true);
++        const mesh = new Mesh(geometry, metal);
++        mesh.rotation.z = i * .31;
++        ribbon.add(mesh);
++    }
++    scene.add(ribbon);
++    return p => {
++        ribbon.rotation.set(-.36 + p * .55, -.31 + p * 1.44, .13 - .4 * p);
++        ribbon.children.forEach((mesh, i) => {
++            mesh.scale.set(1.28 + p * i * .068, 1.17 + (1 - p) * i * .078, .86 + p * .62);
++            mesh.position.z = (i - 1) * (p * .31 + .08);
++        });
++    };
++}
++
++export async function mountServices(stage) {
++    const canvas = stage.querySelector('.services-canvas');
++    if (!canvas) return null;
++    const original = stage.querySelector('img');
++    const base = new URL('../media/', import.meta.url);
++    const [clean] = await Promise.all([load(new URL('services-clean.webp', base)), original.decode()]);
++    const context = canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'low-power' });
++    if (!context) return null;
++
++    const renderer = new WebGLRenderer({ canvas, context, antialias: false });
++    const opening = stage.parentElement;
++    const copy = stage.querySelector('.services-hero-copy');
++    const hero = makeHero(original, clean);
++    const demos = [...document.querySelectorAll('[data-service-demo]')];
++    const active = new Map();
++    const demoScenes = new Map();
++    const metal = new MeshStandardMaterial({ color: 0x65616a, metalness: .85, roughness: .22 });
++    let env, pending, frame = 0, last = 0, ratio = 1.1, slow = 0, target = stage, disposed = false;
++
++    const tick = now => {
++        frame = 0;
++        if (disposed || document.hidden || !target) return;
++        const heroMode = target === stage;
++        const node = heroMode ? opening : target;
++        const bounds = node.getBoundingClientRect();
++        const p = heroMode
++            ? clamp(-bounds.top / Math.max(1, opening.offsetHeight - stage.offsetHeight))
++            : clamp((innerHeight - bounds.top) / (innerHeight + bounds.height * .35));
++        let world = hero;
++        if (!heroMode) {
++            world = demoScenes.get(target);
++            if (!world) { canvas.hidden = true; return; }
++        }
++        if (last) slow = now - last > 26 ? slow + 1 : Math.max(0, slow - .3);
++        if (slow >= 14 && ratio > .8) { ratio = Math.max(.8, Math.min(devicePixelRatio, ratio) - .15); slow = 0; }
++        last = now;
++        if (canvas.parentElement !== target) target.append(canvas);
++        const a = heroMode ? aspect : target.clientWidth / target.clientHeight;
++        const w = Math.round((heroMode ? Math.max(target.clientWidth, target.clientHeight * a) : target.clientWidth) * Math.min(ratio, devicePixelRatio));
++        const h = Math.round(w / a);
++        if (canvas.width !== w || canvas.height !== h) { renderer.setSize(w, h, false); world.camera.aspect = a; world.camera.updateProjectionMatrix(); }
++        world.update(p);
++        renderer.render(world.scene, world.camera);
++        canvas.hidden = false;
++        if (heroMode) {
++            canvas.style.opacity = String(ease(p, .09, .33));
++            copy.style.opacity = String(1 - ease(p, .27, .72));
++            copy.style.translate = '0 ' + (-33 - ease(p, .27, .72) * 13) + '%';
++        } else {
++            canvas.style.opacity = String(ease(p, .12, .33));
++        }
++    };
++
++    function refresh() { if (!frame && !disposed && !document.hidden && target) frame = requestAnimationFrame(tick); }
++    const watcher = new IntersectionObserver(entries => {
++        entries.forEach(entry => active.set(entry.target, entry.isIntersecting));
++        const next = [stage, ...demos].find(node => active.get(node)) ?? null;
++        if (next !== target) {
++            target = next;
++            last = 0;
++            if (!target) canvas.hidden = true;
++        }
++        if (target && target !== stage && !pending) {
++            pending = load(new URL('services-experience.webp', base)).then(image => {
++                if (disposed) return;
++                for (const node of demos) {
++                    const scene = new Scene();
++                    scene.background = new Color(0x121214);
++                    if (!env) env = setLights(scene, renderer);
++                    else { scene.environment = env.texture; scene.environmentIntensity = 1.2; }
++                    const camera = new PerspectiveCamera(39, 1.55, .1, 50);
++                    camera.position.set(0, .6, node.dataset.serviceDemo === '3d-motion' ? 6 : 7.9);
++                    camera.lookAt(0, 0, 0);
++                    const update = node.dataset.serviceDemo === '3d-motion' ? makeMotion(scene, metal) : makeDevices(scene, image, metal);
++                    demoScenes.set(node, { scene, camera, update });
++                }
++                refresh();
++            }).catch(() => {});
++        }
++        refresh();
++    }, { threshold: .01 });
++    [stage, ...demos].forEach(node => watcher.observe(node));
++    opening.classList.add('is-animated');
++    window.ScrollTrigger?.refresh();
++    window.addEventListener('scroll', refresh, { passive: true });
++    window.addEventListener('resize', refresh);
++    document.addEventListener('visibilitychange', refresh);
++    const lost = () => destroy();
++    canvas.addEventListener('webglcontextlost', lost);
++    refresh();
++
++    function destroy() {
++        if (disposed) return;
++        disposed = true;
++        cancelAnimationFrame(frame);
++        watcher.disconnect();
++        window.removeEventListener('scroll', refresh);
++        window.removeEventListener('resize', refresh);
++        document.removeEventListener('visibilitychange', refresh);
++        canvas.removeEventListener('webglcontextlost', lost);
++        opening.classList.remove('is-animated');
++        stage.append(canvas);
++        canvas.hidden = true;
++        copy.style.removeProperty('opacity'); copy.style.removeProperty('translate');
++        const resources = new Set([metal]);
++        for (const { scene } of [hero, ...demoScenes.values()]) {
++            resources.add(scene.background);
++            scene.traverse(node => {
++                if (!node.geometry) return;
++                resources.add(node.geometry); resources.add(node.material);
++                if (node.material.map) resources.add(node.material.map);
++            });
++        }
++        resources.forEach(resource => resource?.dispose?.());
++        env?.dispose(); renderer.dispose();
++        window.ScrollTrigger?.refresh();
++    }
++    return { destroy };
++}
+--- a/functions.php
++++ b/functions.php
+@@ -15,84 +15,92 @@
+     wp_enqueue_style('dan-editorial', get_theme_file_uri('assets/editorial.css'), ['dan-style'], $version);
+     wp_enqueue_script('dan-ui', get_theme_file_uri('assets/js/ui.js'), [], $version, ['in_footer' => true, 'strategy' => 'defer']);
+     $about = dan_is_about();
+-    if (!is_front_page() && !$about) {
+-        return;
+-    }
+-    wp_enqueue_script('dan-gsap', get_theme_file_uri('assets/vendor/gsap.min.js'), [], '3.13.0', true);
+-    wp_enqueue_script('dan-scroll-trigger', get_theme_file_uri('assets/vendor/ScrollTrigger.min.js'), ['dan-gsap'], '3.13.0', true);
+-    wp_enqueue_script('dan-editorial', get_theme_file_uri('assets/js/editorial.js'), ['dan-scroll-trigger'], $version, ['in_footer' => true, 'strategy' => 'defer']);
+-    if ($about) {
+-        wp_enqueue_style('dan-about', get_theme_file_uri('assets/about.css'), ['dan-editorial'], $version);
+-        wp_enqueue_script('dan-about', get_theme_file_uri('assets/js/about.js'), ['dan-editorial'], $version, ['in_footer' => true, 'strategy' => 'defer']);
+-        return;
+-    }
+-    wp_enqueue_script('dan-awakening', get_theme_file_uri('assets/js/awakening.js'), ['dan-scroll-trigger', 'dan-ui'], $version, ['in_footer' => true, 'strategy' => 'defer']);
+-});
+-
+-add_action('customize_register', function ($customize) {
+-    $customize->add_section('dan_awakening', ['title' => __('The Awakening', 'digital-amplify-next')]);
+-    $fields = [
+-        'eyebrow' => ['Eyebrow', 'Independent digital creative agency', 'sanitize_text_field'],
+-        'headline_first' => ['Headline, first line', 'Beyond the', 'sanitize_text_field'],
+-        'headline_second' => ['Headline, second line', 'Ordinary.', 'sanitize_text_field'],
+-        'description' => ['Supporting text', 'We design, build and amplify digital experiences that make brands impossible to ignore.', 'sanitize_textarea_field'],
+-        'project_url' => ['Start a Project URL', '', 'esc_url_raw'],
+-    ];
+-    foreach ($fields as $key => [$label, $default, $sanitize]) {
+-        $id = 'dan_' . $key;
+-        $customize->add_setting($id, ['default' => $default, 'sanitize_callback' => $sanitize]);
+-        $customize->add_control($id, ['section' => 'dan_awakening', 'label' => $label]);
+-    }
+-    foreach (['showreel' => ['Showreel', 'video'], 'poster' => ['Hero fallback image', 'image']] as $key => [$label, $type]) {
+-        $id = 'dan_' . $key;
+-        $customize->add_setting($id, ['sanitize_callback' => 'absint']);
+-        $customize->add_control(new WP_Customize_Media_Control($customize, $id, [
+-            'section' => 'dan_awakening', 'label' => $label, 'mime_type' => $type,
+-        ]));
+-    }
+-});
+-
+-function dan_page_url(string $slug): string
+-{
+-    $page = get_page_by_path($slug);
+-    return $page && $page->post_status === 'publish' ? get_permalink($page) : '';
+-}
+-
+-function dan_brand(): void
+-{
+-    if (has_custom_logo()) {
+-        the_custom_logo();
+-        return;
+-    }
+-    ?>
+-    <a class="brand" href="<?php echo esc_url(home_url('/')); ?>">
+-        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+-            <path fill="#FF5A1F" d="M2 21 20 3l5 5L7 26l-5 4zm14 1 11-11 4 5-10 10z"/>
+-        </svg>
+-        <span>Digital<br>Amplify</span>
+-    </a>
+-    <?php
+-}
+-
+-
+-function dan_creative_worlds(): array
+-{
+-    $worlds = [
+-        'creative-digital-experiences' => ['Creative Digital Experiences', 'Immersive installations, experimental interfaces and interactive environments that invite people to explore.'],
+-        'web-design-development' => ['Web Design & Development', 'Editorial design and responsive development that carry one coherent experience from desktop to mobile.'],
+-        'branding-identity' => ['Branding & Identity', 'Distinctive identity systems built to work across typography, packaging, social profiles and campaigns.'],
+-        '3d-motion' => ['3D & Motion Experiences', 'Sculptural forms, real-time 3D and motion that make a story tangible.'],
+-        'growth-marketing' => ['Growth Marketing', 'Campaign creative and audience planning that connect the brand to the people it needs to reach.'],
+-    ];
+-    foreach ($worlds as $slug => &$world) {
+-        $world[1] = get_theme_mod('dan_service_' . $slug, $world[1]) ?: $world[1];
+-    }
+-    unset($world);
+-    return $worlds;
+-}
+-require_once get_theme_file_path('portfolio-content.php');
+-
+-require_once get_theme_file_path('editorial-content.php');
+-require_once get_theme_file_path('inquiry.php');
+-
+-require_once get_theme_file_path('about-content.php');
++    $services = dan_is_services();
++    if (!is_front_page() && !$about && !$services) {
++        return;
++    }
++    wp_enqueue_script('dan-gsap', get_theme_file_uri('assets/vendor/gsap.min.js'), [], '3.13.0', true);
++    wp_enqueue_script('dan-scroll-trigger', get_theme_file_uri('assets/vendor/ScrollTrigger.min.js'), ['dan-gsap'], '3.13.0', true);
++    wp_enqueue_script('dan-editorial', get_theme_file_uri('assets/js/editorial.js'), ['dan-scroll-trigger'], $version, ['in_footer' => true, 'strategy' => 'defer']);
++    if ($about) {
++        wp_enqueue_style('dan-about', get_theme_file_uri('assets/about.css'), ['dan-editorial'], $version);
++        wp_enqueue_script('dan-about', get_theme_file_uri('assets/js/about.js'), ['dan-editorial'], $version, ['in_footer' => true, 'strategy' => 'defer']);
++        return;
++    }
++    if ($services) {
++        wp_enqueue_style('dan-services', get_theme_file_uri('assets/services.css'), ['dan-editorial'], $version);
++        wp_enqueue_script('dan-services', get_theme_file_uri('assets/js/services.js'), ['dan-editorial'], $version, ['in_footer' => true, 'strategy' => 'defer']);
++        return;
++    }
++    wp_enqueue_script('dan-awakening', get_theme_file_uri('assets/js/awakening.js'), ['dan-scroll-trigger', 'dan-ui'], $version, ['in_footer' => true, 'strategy' => 'defer']);
++});
++
++add_action('customize_register', function ($customize) {
++    $customize->add_section('dan_awakening', ['title' => __('The Awakening', 'digital-amplify-next')]);
++    $fields = [
++        'eyebrow' => ['Eyebrow', 'Independent digital creative agency', 'sanitize_text_field'],
++        'headline_first' => ['Headline, first line', 'Beyond the', 'sanitize_text_field'],
++        'headline_second' => ['Headline, second line', 'Ordinary.', 'sanitize_text_field'],
++        'description' => ['Supporting text', 'We design, build and amplify digital experiences that make brands impossible to ignore.', 'sanitize_textarea_field'],
++        'project_url' => ['Start a Project URL', '', 'esc_url_raw'],
++    ];
++    foreach ($fields as $key => [$label, $default, $sanitize]) {
++        $id = 'dan_' . $key;
++        $customize->add_setting($id, ['default' => $default, 'sanitize_callback' => $sanitize]);
++        $customize->add_control($id, ['section' => 'dan_awakening', 'label' => $label]);
++    }
++    foreach (['showreel' => ['Showreel', 'video'], 'poster' => ['Hero fallback image', 'image']] as $key => [$label, $type]) {
++        $id = 'dan_' . $key;
++        $customize->add_setting($id, ['sanitize_callback' => 'absint']);
++        $customize->add_control(new WP_Customize_Media_Control($customize, $id, [
++            'section' => 'dan_awakening', 'label' => $label, 'mime_type' => $type,
++        ]));
++    }
++});
++
++function dan_page_url(string $slug): string
++{
++    $page = get_page_by_path($slug);
++    return $page && $page->post_status === 'publish' ? get_permalink($page) : '';
++}
++
++function dan_brand(): void
++{
++    if (has_custom_logo()) {
++        the_custom_logo();
++        return;
++    }
++    ?>
++    <a class="brand" href="<?php echo esc_url(home_url('/')); ?>">
++        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
++            <path fill="#FF5A1F" d="M2 21 20 3l5 5L7 26l-5 4zm14 1 11-11 4 5-10 10z"/>
++        </svg>
++        <span>Digital<br>Amplify</span>
++    </a>
++    <?php
++}
++
++
++function dan_creative_worlds(): array
++{
++    $worlds = [
++        'creative-digital-experiences' => ['Creative Digital Experiences', 'Immersive installations, experimental interfaces and interactive environments that invite people to explore.'],
++        'web-design-development' => ['Web Design & Development', 'Editorial design and responsive development that carry one coherent experience from desktop to mobile.'],
++        'branding-identity' => ['Branding & Identity', 'Distinctive identity systems built to work across typography, packaging, social profiles and campaigns.'],
++        '3d-motion' => ['3D & Motion Experiences', 'Sculptural forms, real-time 3D and motion that make a story tangible.'],
++        'growth-marketing' => ['Growth Marketing', 'Campaign creative and audience planning that connect the brand to the people it needs to reach.'],
++    ];
++    foreach ($worlds as $slug => &$world) {
++        $world[1] = get_theme_mod('dan_service_' . $slug, $world[1]) ?: $world[1];
++    }
++    unset($world);
++    return $worlds;
++}
++require_once get_theme_file_path('portfolio-content.php');
++
++require_once get_theme_file_path('editorial-content.php');
++require_once get_theme_file_path('inquiry.php');
++
++require_once get_theme_file_path('about-content.php');
++
++require_once get_theme_file_path('services-content.php');
+--- a/style.css
++++ b/style.css
+@@ -1,7 +1,7 @@
+ /*
+ Theme Name: Digital Amplify Next
+ Description: Digital Amplify's Beyond Ordinary cinematic WordPress theme.
+-Version: 0.7.1
++Version: 0.7.2
+ Requires at least: 6.5
+ Requires PHP: 7.4
+ Text Domain: digital-amplify-next
+--- a/front-page.php
++++ b/front-page.php
+@@ -62,7 +62,7 @@
+                 <?php foreach ($worlds as $slug => [$title, $description]) { ?>
+                     <a data-world="<?php echo esc_attr($slug); ?>" data-description="<?php echo esc_attr($description); ?>"
+                         aria-describedby="<?php echo esc_attr('world-description-' . $slug); ?>"
+-                        href="<?php echo esc_url(dan_page_url($slug) ?: '#service-' . $slug); ?>"><?php echo esc_html($title); ?></a>
++                        href="<?php echo esc_url(dan_service_url($slug)); ?>"><?php echo esc_html($title); ?></a>
+                 <?php } ?>
+                 <div class="world-details" aria-hidden="true" hidden><strong></strong><p></p></div>
+             </nav>
+--- a/editorial-home.php
++++ b/editorial-home.php
+@@ -46,7 +46,7 @@
+                         <?php dan_editorial_image($previews[$index], 'expert-image', '(max-width: 700px) 87vw, 340px'); ?>
+                         <div>
+                             <p id="<?php echo esc_attr('world-description-' . $slug); ?>"><?php echo esc_html($description); ?></p>
+-                            <?php if ($url = dan_page_url($slug)) { ?>
++                            <?php if ($url = dan_service_url($slug)) { ?>
+                                 <a class="ed-text-link" href="<?php echo esc_url($url); ?>">Explore service <span aria-hidden="true">↗</span></a>
+                             <?php } else { ?>
+                                 <a class="ed-text-link" href="#project-inquiry">Discuss this service <span aria-hidden="true">↗</span></a>
+--- a/page-about.php
++++ b/page-about.php
+@@ -87,7 +87,7 @@
+         <h2 class="about-title ed-mask" id="capabilities-title"><span><b>What we</b></span><span><b>bring together.</b></span></h2>
+         <ul>
+             <?php $number = 0; foreach (dan_creative_worlds() as $slug => [$title, $description]) { ?>
+-                <li><a href="<?php echo esc_url(dan_page_url($slug) ?: home_url('/#service-' . $slug)); ?>">
++                <li><a href="<?php echo esc_url(dan_service_url($slug)); ?>">
+                     <span><?php echo esc_html(sprintf('%02d', ++$number)); ?></span>
+                     <span><strong><?php echo esc_html($title); ?></strong><small><?php echo esc_html($description); ?></small></span>
+                     <span aria-hidden="true">↗</span>
+--- a/footer.php
++++ b/footer.php
+@@ -18,7 +18,7 @@
+     <div class="footer-secondary">
+         <nav aria-label="Service links">
+             <?php foreach (dan_creative_worlds() as $slug => [$title]) { ?>
+-                <a href="<?php echo esc_url(dan_page_url($slug) ?: home_url('/#service-' . $slug)); ?>"><?php echo esc_html($title); ?></a>
++                <a href="<?php echo esc_url(dan_service_url($slug)); ?>"><?php echo esc_html($title); ?></a>
+             <?php } ?>
+         </nav>
+         <?php if ($social || $email || $telephone) { ?>
+--- a/README.txt
++++ b/README.txt
+@@ -190,3 +190,28 @@
+ WebPs supply the desktop plate, mobile crop and editorial detail sizes.
+ The sculpture uses image-based depth projection. The About scene loads on
+ larger screens with motion enabled and pauses when outside the viewport.
++Phase 7.2 — Everything Connected
++
++The original published Services page uses the page-services.php template.
++Its editor content and URL are retained. The five original category records
++remain published. They share a placeholder paragraph, so service links
++resolve to the matching hub anchors until a category has substantive
++content. Sub-service links first use a configured URL, then check for
++a published substantive page under Services > category, category, or
++the root. Otherwise the capability is listed on the hub. No new pages or
++sub-service records are created by the theme.
++
++Appearance > Customize > Services / Everything Connected edits the hero,
++five sections, sub-service URLs, artwork, video previews and the final CTA.
++Custom hero artwork uses the still layout. A custom service image replaces
++that category's default illustrative artwork and, where applicable, its
++default runtime demo.
++
++The Services hero and clean background were generated as matching industrial
++plates. The image-based hero masks move independently in Three.js.
++The same renderer moves between the responsive device models and the
++reflective motion sculpture. The four-image FORMA contact sheet supplies
++the immersive installation, device fallback, identity and Instagram concept,
++and illustrative campaign. These visuals are fictional. Runtime screens use
++original canvas typography over the generated architectural artwork. The
++small-screen and reduced-motion layouts retain the full editorial content.

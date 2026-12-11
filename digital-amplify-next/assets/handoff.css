@@ -1,0 +1,38 @@
+.home .feature-slot{aspect-ratio:2.25}
+.home .feature-slot .work-feature{height:100%;width:100%;aspect-ratio:auto;transform-origin:0 0;container-type:inline-size;background:#121414}
+.home .feature-slot img{scale:none;translate:none}
+.home .feature-slot .work-feature-meta{padding:0 4.5% 4%;background:none;z-index:1}
+.home .feature-slot .work-feature:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,transparent 28%,#0a0b0a)}
+.home .feature-slot .work-feature-meta strong{font-size:8cqw;line-height:1.04;letter-spacing:0;text-transform:uppercase;font-weight:600}
+.home .feature-slot .work-feature-meta span span{color:#ff8051;font-size:2.9cqw;line-height:1;text-transform:uppercase;font-weight:600}
+.home .feature-slot .work-feature-meta .feature-open{font-size:clamp(1.2rem,2vw,2.4rem)}
+.home .feature-slot+.selected-heading{margin-top:clamp(1.4rem,4vw,4rem)}
+.home .selected-work{padding-top:0}
+.home .unbound.has-handoff + .editorial-continuum{margin-top:calc(-100svh + var(--bar));z-index:1}
+.home .unbound.has-handoff + .editorial-continuum .feature-slot{width:calc(100% + var(--gutter)*2);margin-inline:calc(var(--gutter) * -1)}
+.home .unbound.has-handoff:not(.is-projecting) + .editorial-continuum .work-feature[inert]{visibility:hidden}
+.home .unbound.is-projecting + .editorial-continuum .work-feature{will-change:transform}
+.home .unbound.is-projecting + .editorial-continuum .feature-open{opacity:0}
+.home .unbound.is-projecting .unbound-bar{opacity:var(--controls-alpha,1)}
+.home .unbound-stage::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:#080808;opacity:var(--matte-alpha,0)}
+.home .unbound.is-projecting .unbound-stage::after{opacity:calc(1 - var(--matte-alpha,0))}
+.home .feature-slot .work-feature:focus-visible{outline-offset:-4px}
+@media(max-width:879px){.home .selected-work{padding-top:clamp(2.2rem,5vw,5.5rem)}}
+@media(max-width:650px){.home .feature-slot{aspect-ratio:1.42}}
+
+.editorial-route>svg{position:absolute;overflow:hidden;pointer-events:none}
+.editorial-route>svg path{clip-path:none!important}
+.editorial-route>svg path:first-child{opacity:.23}
+.home :is(.spread-image,.process-media,.studio-image){clip-path:none}
+.home :is(.spread-image,.process-media,.studio-image) img{scale:1.055;translate:0 var(--entry-offset,0%)}
+.home .process-node.route-lit{background:var(--orange)}
+.home .unbound.has-handoff + .editorial-continuum .selected-work{padding-top:0}
+.home .unbound.has-handoff .unbound-bar{opacity:var(--controls-alpha,1)}
+.home .unbound.has-handoff:not(.is-projecting) .unbound-stage:after{opacity:calc(1 - var(--matte-alpha,0))}
+.home{overflow-x:clip}.home .unbound.is-projecting + .editorial-continuum .feature-open{opacity:var(--feature-action-alpha,0)}.home .editorial-route{opacity:var(--editorial-ink,1)}
+/* Give each route segment a bounded raster surface. */
+.editorial-route>svg{contain:strict;transform:translateZ(0)}
+.home .editorial-home>.ed-section{contain:paint}
+.home .project-inquiry{contain:layout paint}
+.home .project-inquiry :focus-visible{outline-offset:1px}
+.home .unbound.has-handoff .unbound-stage:after{opacity:var(--stage-shade,1)}

@@ -1,0 +1,74 @@
+:root {
+    --primary:#123E64;
+    --accent:#F46B20;
+    --secondary:#E7EEF7;
+    --background:#F8F9FB;
+    --white:#FFFFFF;
+    --text-muted:#64748B;
+    --orange:var(--accent);
+    --silver:var(--text-muted);
+    --graphite:var(--secondary);
+    --obsidian:var(--background);
+}
+body{background-color:var(--background);color:var(--primary);color-scheme:light}
+.editorial-home{--ed-ink:var(--background);--ed-graphite:var(--secondary);--ed-white:var(--primary);--ed-silver:var(--text-muted)}
+.home :is(.ref-about,.ref-body,.ref-work){--ref-line:#123e6433}
+.home :is(.ref-about,.ref-body,.ref-work) .ed-kicker,.home #contact .ed-kicker{color:var(--primary)}
+.home :is(.ref-about,.ref-body,.ref-work,#contact) .ed-kicker::before{background-color:var(--accent)}
+.home .ref-copy p:not(.ed-kicker),.home .ref-step p,.home .ref-inquiry-intro,.home .ref-index,.concept-detail,.footer-secondary{color:var(--text-muted)}
+.home .ref-disciplines li,.home .ref-service,.home .spread-caption,.editorial-footer,.footer-primary,.home .contact-lead{border-color:#123e6433}
+.home .ref-about,.home .ref-expertise,.about-close,.services-close,.exp-close{background-color:var(--secondary)}
+.home .ref-split .ref-art::after{background-image:linear-gradient(90deg,transparent 63%,var(--background))}
+.home .ref-about .ref-art::after{background-image:linear-gradient(90deg,transparent 63%,var(--secondary))}
+.home .ref-work .spread-caption,.home .ref-work-controls button{background-color:var(--white);color:var(--primary)}
+.home .ref-work-controls button,.ed-arrow,.expert-row,.expertise-list,.ed-text-link{border-color:#123e6455}
+.home :is(.ref-service a,.feature-slot .work-feature-meta){color:var(--white)}
+.home .ref-service{background-color:var(--primary)}
+.home .ref-service a{background-image:linear-gradient(0deg,#123e64 7%,#123e64e8 23%,transparent 68%)}
+.home .editorial-home .contact-section{background-image:linear-gradient(90deg,var(--background) 6%,#f8f9fb10 46%,var(--background) 66%),url(media/services-motion.webp)}
+.home .contact-grid input:not([type=checkbox]),.home .contact-grid textarea,.home .contact-grid select,.project-inquiry input:not([type=checkbox]),.project-inquiry textarea,.project-inquiry select,.exp-lab-controls select,.exp-lab-controls button{background-color:var(--white);border-color:#64748b99;color:var(--primary)}
+.inquiry-notice{background-color:var(--secondary);color:var(--primary)}
+.inquiry-services label,.inquiry-instruction{color:var(--text-muted)}
+.inquiry-submit{background-color:var(--accent);color:#08223b;border-color:var(--accent)}
+.home .editorial-footer,.editorial-footer{background-color:var(--secondary);color:var(--primary)}
+.site-header,.unbound,.about-hero,.services-stage,.exp-hero,.feature-slot .work-feature{color:var(--white)}
+.site-header .brand svg path,.editorial-footer .brand svg path{fill:var(--accent)}
+.site-header .nav-toggle,.site-header:has(.nav-toggle[aria-expanded=true]) .site-nav,.unbound-bar :is(button,select){background-color:var(--primary);color:var(--white);border-color:#e7eef788}
+.unbound .unbound-summary{color:var(--secondary)}
+.unbound-stage:after{background-image:linear-gradient(90deg,#123e64b3,#123e6433 45%,transparent 67%),linear-gradient(0deg,#123e6480,transparent 20%)}
+.home .unbound-stage::before{background-color:var(--background)}
+.home .feature-slot .work-feature:before{background-image:linear-gradient(180deg,transparent 28%,var(--primary))}
+.home .feature-slot .work-feature-meta span span{color:var(--accent)}
+@media(max-width:700px){
+    .home .ref-split .ref-art::after{background-image:linear-gradient(0deg,var(--background),transparent 34%)}
+    .home .ref-about .ref-art::after{background-image:linear-gradient(0deg,var(--secondary),transparent 34%)}
+    .home .editorial-home .contact-section{background-image:linear-gradient(90deg,var(--background) 5%,#f8f9fb42 65%,#f8f9fbcc),url(media/services-motion.webp)}
+    .home .contact-grid{background-color:var(--background)}
+    .unbound-stage:after{background-image:linear-gradient(0deg,#123e64 3%,#123e6436 60%,transparent)}
+}
+/* Use navy for reading, soft blue for secondary surfaces, and orange for actions. */
+.home :is(.ref-about,.ref-work,.ref-body) h2 em,.home #contact .ed-title>span:last-child{color:var(--primary)}
+.home :is(.ref-about,.ref-body,.ref-work) .ed-kicker,.home #contact .ed-kicker,.home .ref-index a:first-child{color:var(--primary)}
+.home .ref-button,.home .ref-work-controls button:not(:disabled),.home .contact-cta{background-color:var(--white);border-color:var(--accent);color:var(--primary)}
+.home .ref-button:hover,.home .contact-cta:hover{background-color:var(--secondary);color:var(--primary)}
+.home .ref-split .ref-art::after,.about-hero::after,.services-stage::after,.exp-hero::after,.unbound-stage::after,.home .feature-slot .work-feature:before{background:none}
+.principle-art img{opacity:1}
+.home .ref-service a{inset:0;justify-content:end;background:none}
+.home .ref-service a span,.home .ref-service a strong{background-color:var(--primary);color:var(--white);box-shadow:.2em 0 var(--primary),-.2em 0 var(--primary)}
+.home .ref-service a span{color:var(--accent)}
+.home .feature-slot .work-feature-meta{background:var(--primary)}
+.home .feature-slot .work-feature-meta span span{color:var(--secondary)}
+.home .editorial-home .contact-section{
+    background-color:var(--background);
+    background-image:url(media/services-motion.webp);
+    background-position:50% 52%;
+    background-size:min(31%,500px) auto;
+}
+.home .contact-lead,.home .contact-grid{background-color:var(--background)}
+.about-story-copy>p,.process-copy p,.about-story-copy,.services-article p{color:var(--text-muted)}
+.about-hero-copy,.services-hero-copy,.exp-hero-copy,.unbound-copy,.site-header{ text-shadow:0 1px 4px #08223b,0 1px 16px #08223b }
+.about-hero-copy .ed-kicker,.services-hero-copy .ed-kicker,.exp-hero-copy .ed-kicker,.services-hero-copy .services-disciplines{color:var(--white)}
+@media(max-width:700px){
+    .home .editorial-home .contact-section{background-size:100% auto;background-position:50% 18%}
+}
+

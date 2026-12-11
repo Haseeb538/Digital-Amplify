@@ -1,0 +1,3 @@
+const f=require('fs');const e=JSON.parse(f.readFileSync(process.argv[2])).traceEvents;
+const m=e.filter(x=>x.name?.startsWith('motion-gap')).sort((a,b)=>parseFloat(b.name.slice(11))-parseFloat(a.name.slice(11)))[0];
+for(const a of e.filter(a=>a.ts>m.ts-230000&&a.ts<m.ts+12000&&/Decode|Paint$|TileManager|ImageUpload|RasterTask|Upload/.test(a.name)).filter(a=>a.dur>400).sort((a,b)=>b.dur-a.dur).slice(0,25)) console.log(a.name,a.dur,JSON.stringify(a.args).slice(0,500));
