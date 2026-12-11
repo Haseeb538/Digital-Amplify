@@ -219,10 +219,10 @@ function setup(renderer) {
             context.fillStyle='#123e64';
             context.fillRect(0,height-captionHeight,512,captionHeight);
             context.fillStyle='#e7eef7';
-            context.font='600 15px Space Grotesk, sans-serif';
+            context.font='600 15px Poppins, sans-serif';
             context.fillText('CONCEPT STUDY / ARCHITECTURE',23,height-67);
             context.fillStyle='#ffffff';
-            context.font='600 41px Space Grotesk, sans-serif';
+            context.font='600 41px Poppins, sans-serif';
             context.fillText(root.dataset.projectName.toUpperCase(),23,height-23,466);
             map.needsUpdate=true;
         };

@@ -15,6 +15,22 @@ add_action('wp_enqueue_scripts', function () {
     wp_enqueue_style('dan-editorial', get_theme_file_uri('assets/editorial.css'), ['dan-style'], $version);
     wp_enqueue_style('dan-quality', get_theme_file_uri('assets/quality.css'), ['dan-editorial'], (string) filemtime(get_theme_file_path('assets/quality.css')));
     wp_enqueue_script('dan-ui', get_theme_file_uri('assets/js/ui.js'), [], (string) filemtime(get_theme_file_path('assets/js/ui.js')), ['in_footer' => true, 'strategy' => 'defer']);
+    wp_enqueue_style('dan-service-navigation', get_theme_file_uri('assets/service-navigation.css'), ['dan-quality'], (string) filemtime(get_theme_file_path('assets/service-navigation.css')));
+    wp_enqueue_script('dan-service-navigation', get_theme_file_uri('assets/js/service-navigation.js'), ['dan-ui'], (string) filemtime(get_theme_file_path('assets/js/service-navigation.js')), ['in_footer' => true, 'strategy' => 'defer']);
+    $catalogue = dan_current_catalogue_page();
+    if (dan_is_premium_portfolio() || ($catalogue && isset(dan_premium_services()[$catalogue->post_name]) && !dan_catalogue_lab())) {
+        wp_enqueue_style('dan-premium', get_theme_file_uri('assets/premium.css'), ['dan-service-detail'], (string) filemtime(get_theme_file_path('assets/premium.css')));
+        if ($catalogue && $catalogue->post_name === 'creative-digital-experiences') {
+            wp_enqueue_style('dan-creative-experiences', get_theme_file_uri('assets/creative-experiences.css'), ['dan-premium'], (string) filemtime(get_theme_file_path('assets/creative-experiences.css')));
+        } else {
+            wp_enqueue_script('dan-premium', get_theme_file_uri('assets/js/premium.js'), [], (string) filemtime(get_theme_file_path('assets/js/premium.js')), ['in_footer' => true, 'strategy' => 'defer']);
+        }
+    }
+    if (($catalogue && !dan_catalogue_lab()) || dan_is_premium_portfolio()) {
+        wp_enqueue_style('dan-service-detail', get_theme_file_uri('assets/service-detail.css'), ['dan-brand-colors'], (string) filemtime(get_theme_file_path('assets/service-detail.css')));
+        wp_enqueue_script('dan-service-detail', get_theme_file_uri('assets/js/service-detail.js'), [], (string) filemtime(get_theme_file_path('assets/js/service-detail.js')), ['in_footer' => true, 'strategy' => 'defer']);
+        return;
+    }
     $about = dan_is_about();
     $services = dan_is_services();
     $experience = dan_is_experience();
@@ -119,6 +135,10 @@ require_once get_theme_file_path('inquiry.php');
 require_once get_theme_file_path('about-content.php');
 
 require_once get_theme_file_path('services-content.php');
+require_once get_theme_file_path('service-catalogue.php');
+require_once get_theme_file_path('premium-content.php');
+require_once get_theme_file_path('premium-portfolio.php');
+require_once get_theme_file_path('service-install.php');
 
 require_once get_theme_file_path('navigation.php');
 
@@ -127,3 +147,7 @@ require_once get_theme_file_path('experience-content.php');
 add_action('wp_enqueue_scripts', static function () {
     wp_enqueue_style('dan-brand-colors', get_theme_file_uri('assets/brand-colors.css'), ['dan-editorial'], (string) filemtime(get_theme_file_path('assets/brand-colors.css')));
 }, 30);
+
+add_action('wp_enqueue_scripts', static function (): void {
+    wp_enqueue_style('dan-site-rhythm', get_theme_file_uri('assets/site-rhythm.css'), ['dan-brand-colors'], (string) filemtime(get_theme_file_path('assets/site-rhythm.css')));
+}, 40);

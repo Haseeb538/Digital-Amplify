@@ -27,23 +27,23 @@ function sectionTexture(project, atlas, kind) {
         ctx.fillStyle = '#121418';
         ctx.fillRect(0, 0, w, h);
         ctx.fillStyle = '#f5f5f0';
-        ctx.font = '700 23px "Space Grotesk", Arial';
+        ctx.font = '700 23px "Poppins", Arial';
         const title = kind === 'social' ? '@vantaform' : kind === 'growth' ? 'Campaign planning' : 'Space in motion';
         ctx.fillText(title, 30, 45);
         ctx.fillStyle = orange;
-        ctx.font = '600 14px "Space Grotesk", Arial';
+        ctx.font = '600 14px "Poppins", Arial';
         ctx.fillText(kind === 'social' ? 'INSTAGRAM PROFILE CONCEPT' : kind === 'growth' ? 'VANTA FORM / CONCEPT CAMPAIGN' : 'VANTA FORM / IMMERSIVE INSTALLATION', 30, 73);
 
         if (kind === 'social') {
             ctx.fillStyle = '#e9e3d8';
             ctx.fillRect(30, 99, 66, 66);
             ctx.fillStyle = '#141414';
-            ctx.font = '700 26px "Space Grotesk", Arial';
+            ctx.font = '700 26px "Poppins", Arial';
             ctx.fillText('VF', 45, 141);
             ctx.fillStyle = '#f5f5f0';
-            ctx.font = '700 21px "Space Grotesk", Arial';
+            ctx.font = '700 21px "Poppins", Arial';
             ctx.fillText('Vanta Form', 120, 125);
-            ctx.font = '500 15px "Space Grotesk", Arial';
+            ctx.font = '500 15px "Poppins", Arial';
             ctx.fillText('Architecture, space and culture', 120, 151);
             for (let i = 0; i < 3; i++) {
                 const crop = atlas.width / 2;
@@ -65,7 +65,7 @@ function sectionTexture(project, atlas, kind) {
                 });
                 ctx.stroke();
             }
-            ctx.font = '500 17px "Space Grotesk", Arial';
+            ctx.font = '500 17px "Poppins", Arial';
             points.forEach(([x, y], i) => {
                 ctx.fillStyle = orange;
                 ctx.beginPath();
@@ -75,14 +75,14 @@ function sectionTexture(project, atlas, kind) {
                 ctx.fillText(['Discover', 'Search', 'Audience', 'Social', 'Revisit'][i], x - 21, y + 33);
             });
             ctx.fillStyle = '#a3a6ac';
-            ctx.font = '500 15px "Space Grotesk", Arial';
+            ctx.font = '500 15px "Poppins", Arial';
             ctx.fillText('Illustrative audience map', 30, 411);
             return;
         }
 
         ctx.drawImage(project, 30, 103, w - 60, 286);
         ctx.fillStyle = '#f5f5f0';
-        ctx.font = '600 19px "Space Grotesk", Arial';
+        ctx.font = '600 19px "Poppins", Arial';
         ctx.fillText('An architectural study in light and space', 30, 418);
     });
 }
@@ -167,10 +167,10 @@ export function installEcosystem({ scene, stage, sphere, installation, project, 
         ctx.fillStyle = '#111315c9';
         ctx.fillRect(0, 0, w * 0.70, h);
         ctx.fillStyle = '#f5f5f0';
-        ctx.font = '700 46px "Space Grotesk", Arial';
+        ctx.font = '700 46px "Poppins", Arial';
         ctx.fillText('Form in motion.', 26, 130);
         ctx.fillStyle = orange;
-        ctx.font = '600 16px "Space Grotesk", Arial';
+        ctx.font = '600 16px "Poppins", Arial';
         ctx.fillText('VANTA FORM  /  CONCEPT AD', 28, 164);
     }));
     const kinetic = new Mesh(ribbon(), sculptureMetal);

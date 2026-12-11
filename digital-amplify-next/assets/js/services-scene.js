@@ -126,9 +126,9 @@ function screenImage(image, phone, mode) {
             ctx.fillStyle = '#08080872'; ctx.fillRect(0, 0, w, h);
         }
         if (mode !== 'image') {
-            ctx.fillStyle = '#f5f5f0'; ctx.font = '600 20px Space Grotesk, Arial';
+            ctx.fillStyle = '#f5f5f0'; ctx.font = '600 20px Poppins, Arial';
             ctx.fillText('F O R M A', 22, 36);
-            ctx.font = '700 ' + (phone ? 36 : 49) + 'px Space Grotesk, Arial';
+            ctx.font = '700 ' + (phone ? 36 : 49) + 'px Poppins, Arial';
             ctx.fillText('Architecture', 22, h * .55);
             ctx.fillText('in motion.', 22, h * .69);
             ctx.fillStyle = '#ff5a1f'; ctx.fillRect(23, h * .78, 28, 3);

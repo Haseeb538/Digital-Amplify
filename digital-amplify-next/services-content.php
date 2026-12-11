@@ -11,11 +11,11 @@ function dan_services_data(): array
     return [
         'creative-digital-experiences' => ['Beyond the screen.', 'services-experience', [
             'immersive-websites' => 'Immersive websites', 'interactive-digital-experiences' => 'Interactive digital experiences',
-            'creative-technology' => 'Creative technology', 'experimental-interfaces' => 'Experimental interfaces', 'digital-installations' => 'Digital installations',
+            'interactive-product-configurators' => 'Interactive Product Configurators', 'creative-technology' => 'Creative technology', 'experimental-interfaces' => 'Experimental interfaces', 'digital-installations' => 'Digital installations',
         ]],
         'web-design-development' => ['Built differently.', 'services-web', [
             'wordpress-development' => 'WordPress Development', 'shopify-development' => 'Shopify Development', 'e-commerce-development' => 'E-Commerce Development',
-            'custom-web-development' => 'Custom Web Development', 'responsive-web-design' => 'Responsive Web Design', 'website-maintenance-support' => 'Website Maintenance & Support',
+            'custom-web-development' => 'Custom Web Development', 'ui-ux-design' => 'UI/UX Design', 'responsive-web-design' => 'Responsive Web Design', 'website-maintenance-support' => 'Website Maintenance & Support',
         ]],
         'branding-identity' => ['Impossible to ignore.', 'services-brand', [
             'brand-strategy' => 'Brand strategy', 'visual-identity' => 'Visual identity', 'graphic-design' => 'Graphic designing',
@@ -39,7 +39,7 @@ function dan_service_detail_url(string $path): string
     if (!$page || $page->post_status !== 'publish') {
         return '';
     }
-    if ($page->post_name === 'creative-digital-experiences' && is_readable(get_theme_file_path('page-experience.php'))) {
+    if (!$page->post_password && dan_catalogue_context($page)) {
         return get_permalink($page);
     }
     $copy = trim(wp_strip_all_tags($page->post_content));
@@ -50,11 +50,14 @@ function dan_service_detail_url(string $path): string
 function dan_service_url(string $slug): string
 {
     $base = dan_page_url('services');
-    return dan_service_detail_url($slug) ?: ($base ? $base . '#service-' . $slug : home_url('/#service-' . $slug));
+    return dan_service_detail_url('services/' . $slug) ?: dan_service_detail_url($slug) ?: ($base ? $base . '#service-' . $slug : home_url('/#service-' . $slug));
 }
 
 function dan_subservice_url(string $parent, string $key, string $configured): string
 {
+    if (!$configured && isset(dan_premium_services()[$parent], dan_services_data()[$parent][2][$key])) {
+        return dan_service_url($parent) . '#' . $key;
+    }
     return $configured ?: dan_service_detail_url('services/' . $parent . '/' . $key)
         ?: dan_service_detail_url($parent . '/' . $key) ?: dan_service_detail_url($key);
 }

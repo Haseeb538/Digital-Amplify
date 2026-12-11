@@ -1,0 +1,1265 @@
+{
+  "creative-digital-experiences": {
+    "headline": "Make digital feel tangible.",
+    "description": "Give visitors a reason to explore, participate and remember.",
+    "art": "services-experience",
+    "capabilities": [
+      "Experience mapping",
+      "Prototype testing",
+      "Interaction design"
+    ],
+    "process": [
+      "Define the moment",
+      "Prototype the interaction",
+      "Test on real devices"
+    ],
+    "technologies": [
+      "Figma",
+      "JavaScript",
+      "WebGL"
+    ],
+    "audience": [
+      "Campaign teams",
+      "Museums",
+      "Product teams"
+    ],
+    "benefits": [
+      "An interaction map",
+      "A device-tested prototype",
+      "Production-ready experience"
+    ],
+    "faq_specific": "Where can an experience run? | We scope for the target setting, whether that is a browser, a kiosk or an installation with operator controls.",
+    "visual": [
+      "Discover",
+      "Explore",
+      "Respond"
+    ]
+  },
+  "immersive-websites": {
+    "headline": "Build a website worth exploring.",
+    "description": "Create a story visitors can navigate at their own pace, with motion that supports the message.",
+    "art": "experience-websites",
+    "capabilities": [
+      "Scroll choreography",
+      "Editorial sequencing",
+      "Reduced-motion alternatives"
+    ],
+    "process": [
+      "Outline the story",
+      "Storyboard the movement",
+      "Test the reading flow"
+    ],
+    "technologies": [
+      "Figma",
+      "CSS",
+      "JavaScript"
+    ],
+    "audience": [
+      "Campaign launches",
+      "Editorial brands",
+      "Culture projects"
+    ],
+    "benefits": [
+      "Motion storyboard",
+      "Responsive scene transitions",
+      "Accessible reading mode"
+    ],
+    "faq_specific": "Can visitors use the site with reduced motion? | Yes. We plan a readable static flow and test it with the motion preference enabled.",
+    "visual": [
+      "Opening",
+      "Story beat",
+      "Next chapter"
+    ]
+  },
+  "interactive-digital-experiences": {
+    "headline": "Give your audience something to do.",
+    "description": "Turn passive browsing into a series of meaningful choices, discoveries or comparisons.",
+    "art": "experience-interactive",
+    "capabilities": [
+      "Interaction models",
+      "Feedback states",
+      "Accessible controls"
+    ],
+    "process": [
+      "Map the choices",
+      "Prototype feedback",
+      "Validate useful outcomes"
+    ],
+    "technologies": [
+      "Figma",
+      "JavaScript",
+      "HTML"
+    ],
+    "audience": [
+      "Education teams",
+      "Retail brands",
+      "Campaign teams"
+    ],
+    "benefits": [
+      "Interaction flows",
+      "Testable prototype",
+      "Keyboard and touch controls"
+    ],
+    "faq_specific": "What makes an interaction worth adding? | It should help visitors make a choice, discover information or understand a result. We remove interactions that slow down those tasks.",
+    "visual": [
+      "Choose",
+      "Compare",
+      "Reveal"
+    ]
+  },
+  "digital-installations": {
+    "headline": "Design for the space around the screen.",
+    "description": "Create visual and interactive experiences for exhibits, events and public-facing environments.",
+    "art": "experience-installations",
+    "capabilities": [
+      "Spatial storyboards",
+      "Screen layouts",
+      "On-site operating states"
+    ],
+    "process": [
+      "Survey the venue",
+      "Rehearse with real inputs",
+      "Prepare operator controls"
+    ],
+    "technologies": [
+      "Figma",
+      "WebGL",
+      "Video"
+    ],
+    "audience": [
+      "Exhibitions",
+      "Pop-up events",
+      "Visitor centres"
+    ],
+    "benefits": [
+      "Venue-aware visuals",
+      "Operator guidance",
+      "Offline fallback plan"
+    ],
+    "faq_specific": "What do you need from the venue? | Screen dimensions, viewing distances, available hardware, access dates and any connectivity constraints help us scope delivery.",
+    "visual": [
+      "Entry",
+      "Projection",
+      "Response"
+    ]
+  },
+  "creative-technology": {
+    "headline": "Prototype ideas that need a technical answer.",
+    "description": "Test unusual interfaces, data and media combinations before committing to production.",
+    "art": "experience-technology",
+    "capabilities": [
+      "Technical prototypes",
+      "Data-driven visuals",
+      "Feasibility testing"
+    ],
+    "process": [
+      "Identify the unknown",
+      "Build the smallest demo",
+      "Document trade-offs"
+    ],
+    "technologies": [
+      "JavaScript",
+      "WebGL",
+      "Figma"
+    ],
+    "audience": [
+      "Innovation teams",
+      "Agencies",
+      "Experience producers"
+    ],
+    "benefits": [
+      "Proof of concept",
+      "Feasibility notes",
+      "Production requirements"
+    ],
+    "faq_specific": "Can we start with a feasibility study? | Yes. A small proof of concept can establish technical limits before you commit to production.",
+    "visual": [
+      "Input",
+      "Experiment",
+      "Output"
+    ]
+  },
+  "experimental-interfaces": {
+    "headline": "Explore a different way to interact.",
+    "description": "Investigate gestures, spatial layouts and playful controls with a clear fallback path.",
+    "art": "experience-interactive",
+    "capabilities": [
+      "Gesture studies",
+      "Input alternatives",
+      "Interface prototypes"
+    ],
+    "process": [
+      "Choose an input",
+      "Prototype the behaviour",
+      "Compare against familiar controls"
+    ],
+    "technologies": [
+      "Figma",
+      "JavaScript",
+      "CSS"
+    ],
+    "audience": [
+      "R&D teams",
+      "Installations",
+      "Experimental campaigns"
+    ],
+    "benefits": [
+      "Input map",
+      "Usability observations",
+      "Accessible alternative"
+    ],
+    "faq_specific": "How do you evaluate a novel control? | We compare task success and discoverability against familiar controls, then provide an alternate input where useful.",
+    "visual": [
+      "Gesture",
+      "Signal",
+      "Feedback"
+    ]
+  },
+  "interactive-product-configurators": {
+    "headline": "Let people build their own version.",
+    "description": "Help buyers understand options, trade-offs and the look of a particular configuration before inquiry or purchase.",
+    "art": "experience-interactive",
+    "capabilities": [
+      "Option logic",
+      "Live previews",
+      "Configuration summaries"
+    ],
+    "process": [
+      "Audit product rules",
+      "Prototype choices",
+      "Test valid and invalid combinations"
+    ],
+    "technologies": [
+      "JavaScript",
+      "WebGL",
+      "Figma"
+    ],
+    "audience": [
+      "Furniture",
+      "Manufacturing",
+      "Product retail"
+    ],
+    "benefits": [
+      "Option matrix",
+      "Stateful preview",
+      "Shareable configuration summary"
+    ],
+    "faq_specific": "Can conflicting options be prevented? | Yes. We map constraints so the interface can prevent invalid combinations or explain how to resolve them.",
+    "visual": [
+      "Finish",
+      "Material",
+      "Preview"
+    ]
+  },
+  "web-design-development": {
+    "headline": "Give your website a stronger foundation.",
+    "description": "Design and build sites your team can operate, from content-led WordPress to commerce and custom web applications.",
+    "art": "services-web",
+    "capabilities": [
+      "Content architecture",
+      "Responsive interfaces",
+      "Integration planning"
+    ],
+    "process": [
+      "Map content and user goals",
+      "Design the interface",
+      "Build and test the release"
+    ],
+    "technologies": [
+      "Figma",
+      "WordPress",
+      "JavaScript"
+    ],
+    "audience": [
+      "Marketing teams",
+      "Retailers",
+      "Growing businesses"
+    ],
+    "benefits": [
+      "An editable site",
+      "Tested user journeys",
+      "A clear handover"
+    ],
+    "faq_specific": "Can we keep our existing platform? | We assess your CMS and integrations first. When they suit the work, we can improve the existing setup.",
+    "visual": [
+      "Discover",
+      "Design",
+      "Build"
+    ]
+  },
+  "wordpress-development": {
+    "headline": "A WordPress site built around your content.",
+    "description": "Give your team an editor they can trust and your visitors a site that feels fast and easy to use.",
+    "art": "services-web",
+    "capabilities": [
+      "Custom themes",
+      "Editor-friendly blocks",
+      "WooCommerce integration",
+      "Performance tuning",
+      "Maintenance planning"
+    ],
+    "process": [
+      "Audit the content and editing flow",
+      "Prototype key templates",
+      "Build and train editors"
+    ],
+    "technologies": [
+      "WordPress",
+      "PHP",
+      "Gutenberg",
+      "WooCommerce"
+    ],
+    "audience": [
+      "Marketing teams",
+      "Publishers",
+      "Service businesses"
+    ],
+    "benefits": [
+      "Clear editing roles",
+      "Consistent page layouts",
+      "A maintainable theme"
+    ],
+    "faq_specific": "Can my team update the site without code? | We map common editing tasks to WordPress blocks, patterns and fields. The handover shows your team how to use them.",
+    "visual": [
+      "Pages",
+      "Patterns",
+      "Preview"
+    ]
+  },
+  "shopify-development": {
+    "headline": "Make shopping feel straightforward.",
+    "description": "Shape the storefront around product discovery, useful product details and a smooth path to checkout.",
+    "art": "services-web",
+    "capabilities": [
+      "Liquid theme sections",
+      "Collection filtering",
+      "Product and cart templates"
+    ],
+    "process": [
+      "Audit product data",
+      "Design the buying flow",
+      "Test the storefront"
+    ],
+    "technologies": [
+      "Shopify",
+      "Liquid",
+      "Shopify CLI"
+    ],
+    "audience": [
+      "Retailers",
+      "Direct-to-consumer teams",
+      "Growing catalogues"
+    ],
+    "benefits": [
+      "Editable storefront sections",
+      "Clear product choices",
+      "Tested cart states"
+    ],
+    "faq_specific": "Can we keep our products and orders? | Theme changes usually use the existing Shopify store and catalogue. We review app and checkout dependencies before implementation.",
+    "visual": [
+      "Collection",
+      "Product",
+      "Cart"
+    ]
+  },
+  "e-commerce-development": {
+    "headline": "Help shoppers find the right product.",
+    "description": "Build catalogue and purchasing experiences suited to your products, fulfilment model and customers.",
+    "art": "services-web",
+    "capabilities": [
+      "Catalogue structure",
+      "Checkout journeys",
+      "Payment and shipping planning"
+    ],
+    "process": [
+      "Map products and policies",
+      "Prototype key shopping tasks",
+      "Test purchase scenarios"
+    ],
+    "technologies": [
+      "WooCommerce",
+      "Shopify",
+      "Figma"
+    ],
+    "audience": [
+      "Specialty retailers",
+      "Manufacturers",
+      "Online shops"
+    ],
+    "benefits": [
+      "Useful category navigation",
+      "Tested checkout paths",
+      "Clear delivery information"
+    ],
+    "faq_specific": "Can shipping and taxes be tested before launch? | We review the configured rules and test representative orders and destinations with the store team.",
+    "visual": [
+      "Catalogue",
+      "Delivery",
+      "Checkout"
+    ]
+  },
+  "custom-web-development": {
+    "headline": "Build the web functionality your team needs.",
+    "description": "Design purpose-built features and integrations for workflows that standard site tools do not cover.",
+    "art": "services-web",
+    "capabilities": [
+      "API integrations",
+      "Data workflows",
+      "Role-aware interfaces"
+    ],
+    "process": [
+      "Define the workflow and constraints",
+      "Validate an integration prototype",
+      "Ship and document the feature"
+    ],
+    "technologies": [
+      "PHP",
+      "JavaScript",
+      "REST APIs"
+    ],
+    "audience": [
+      "Operations teams",
+      "Product teams",
+      "Service organisations"
+    ],
+    "benefits": [
+      "A defined data contract",
+      "Useful error feedback",
+      "A documented release"
+    ],
+    "faq_specific": "How do you handle undocumented integrations? | We test the smallest useful API interaction first and record errors, permissions and fallback behaviour.",
+    "visual": [
+      "Request",
+      "Data",
+      "Response"
+    ]
+  },
+  "ui-ux-design": {
+    "headline": "Make complex tasks easier to complete.",
+    "description": "Design clear interfaces grounded in user goals, content and feedback from real tasks.",
+    "art": "services-web",
+    "capabilities": [
+      "User flows",
+      "Interactive prototypes",
+      "Accessible component systems"
+    ],
+    "process": [
+      "Map priority tasks",
+      "Prototype competing ideas",
+      "Validate and hand off"
+    ],
+    "technologies": [
+      "Figma",
+      "Design tokens",
+      "WCAG"
+    ],
+    "audience": [
+      "Product teams",
+      "Service organisations",
+      "Growing platforms"
+    ],
+    "benefits": [
+      "A task-based prototype",
+      "Reusable components",
+      "Interaction specifications"
+    ],
+    "faq_specific": "Can you work with our existing design system? | Yes. We audit the components first and extend the system where the tasks require new patterns.",
+    "visual": [
+      "Task",
+      "Prototype",
+      "Feedback"
+    ]
+  },
+  "responsive-web-design": {
+    "headline": "Make every screen feel deliberately designed.",
+    "description": "Adapt content, controls and imagery to the way people browse on phones, tablets and wider screens.",
+    "art": "services-web",
+    "capabilities": [
+      "Responsive grids",
+      "Touch interaction",
+      "Adaptive imagery"
+    ],
+    "process": [
+      "Prioritise content on phones",
+      "Scale layouts across widths",
+      "Test touch and keyboard access"
+    ],
+    "technologies": [
+      "CSS Grid",
+      "HTML",
+      "Figma"
+    ],
+    "audience": [
+      "Content teams",
+      "Retail sites",
+      "Local businesses"
+    ],
+    "benefits": [
+      "Readable layouts",
+      "Touch-friendly controls",
+      "Appropriately sized images"
+    ],
+    "faq_specific": "Which screen sizes do you test? | We test representative phone, tablet and desktop widths and check touch, keyboard and zoom behaviour.",
+    "visual": [
+      "Mobile",
+      "Tablet",
+      "Desktop"
+    ]
+  },
+  "website-maintenance-support": {
+    "headline": "Keep your website healthy after launch.",
+    "description": "Plan routine updates, issue triage and checks for the journeys your business depends on.",
+    "art": "services-web",
+    "capabilities": [
+      "Update planning",
+      "Health checks",
+      "Issue triage"
+    ],
+    "process": [
+      "Review site health",
+      "Agree a maintenance schedule",
+      "Record and verify changes"
+    ],
+    "technologies": [
+      "WordPress",
+      "Browser DevTools",
+      "Lighthouse"
+    ],
+    "audience": [
+      "Website owners",
+      "Small teams",
+      "Marketing departments"
+    ],
+    "benefits": [
+      "A health checklist",
+      "Prioritised fixes",
+      "Clear change records"
+    ],
+    "faq_specific": "How are urgent issues prioritised? | We agree severity and contact routes up front, with customer-facing outages and blocked journeys prioritised.",
+    "visual": [
+      "Updates",
+      "Health",
+      "Reports"
+    ]
+  },
+  "branding-identity": {
+    "headline": "Build a brand people can recognise.",
+    "description": "Connect strategy, identity and everyday applications through a coherent visual system.",
+    "art": "services-brand",
+    "capabilities": [
+      "Brand positioning",
+      "Identity systems",
+      "Brand applications"
+    ],
+    "process": [
+      "Clarify the positioning",
+      "Develop visual directions",
+      "Create the guidelines"
+    ],
+    "technologies": [
+      "Figma",
+      "Illustrator",
+      "InDesign"
+    ],
+    "audience": [
+      "New brands",
+      "Rebrands",
+      "Marketing teams"
+    ],
+    "benefits": [
+      "A brand direction",
+      "Practical guidelines",
+      "Reusable applications"
+    ],
+    "faq_specific": "Can we keep recognisable parts of our brand? | Yes. We review the existing identity first and identify which assets still serve the positioning.",
+    "visual": [
+      "Position",
+      "Identity",
+      "Applications"
+    ]
+  },
+  "brand-strategy": {
+    "headline": "Define what your brand stands for.",
+    "description": "Give teams clear language for who they serve, what makes the offer distinctive and how to express it.",
+    "art": "services-brand",
+    "capabilities": [
+      "Audience definition",
+      "Positioning",
+      "Messaging principles"
+    ],
+    "process": [
+      "Listen to stakeholders",
+      "Compare market language",
+      "Agree the positioning"
+    ],
+    "technologies": [
+      "FigJam",
+      "Figma",
+      "Research interviews"
+    ],
+    "audience": [
+      "Founders",
+      "Leadership teams",
+      "Marketing teams"
+    ],
+    "benefits": [
+      "Positioning statement",
+      "Messaging themes",
+      "Decision criteria"
+    ],
+    "faq_specific": "Who should join the discovery sessions? | Invite people who make brand decisions and people who work closely with customers, such as sales and support.",
+    "visual": [
+      "Audience",
+      "Position",
+      "Message"
+    ]
+  },
+  "visual-identity": {
+    "headline": "Create a visual system that holds together.",
+    "description": "Translate positioning into a repeatable visual language for digital and physical touchpoints.",
+    "art": "services-brand",
+    "capabilities": [
+      "Typography and palette",
+      "Image direction",
+      "Brand guidelines"
+    ],
+    "process": [
+      "Explore visual territories",
+      "Test real applications",
+      "Document the system"
+    ],
+    "technologies": [
+      "Illustrator",
+      "Figma",
+      "InDesign"
+    ],
+    "audience": [
+      "Rebrands",
+      "Startups",
+      "Multi-channel teams"
+    ],
+    "benefits": [
+      "Visual rules",
+      "Application examples",
+      "Editable design assets"
+    ],
+    "faq_specific": "What belongs in the guidelines? | The guidelines cover typography, colour, imagery and representative layouts, with rules for the applications your team uses.",
+    "visual": [
+      "Type",
+      "Colour",
+      "Imagery"
+    ]
+  },
+  "graphic-design": {
+    "headline": "Make your message clear at a glance.",
+    "description": "Design layouts for print and digital communication with clear hierarchy and production-ready files.",
+    "art": "services-brand",
+    "capabilities": [
+      "Posters and collateral",
+      "Editorial layouts",
+      "Digital campaign artwork"
+    ],
+    "process": [
+      "Pin down the message",
+      "Test layouts at scale",
+      "Prepare final artwork"
+    ],
+    "technologies": [
+      "Illustrator",
+      "InDesign",
+      "Photoshop"
+    ],
+    "audience": [
+      "Campaign teams",
+      "Events",
+      "Publishers"
+    ],
+    "benefits": [
+      "A coherent design set",
+      "Production files",
+      "Adaptable layouts"
+    ],
+    "faq_specific": "Can one design work across print and digital? | We adapt the design for each format, accounting for print production and screen legibility.",
+    "visual": [
+      "Poster",
+      "Layout",
+      "Campaign"
+    ]
+  },
+  "logo-design": {
+    "headline": "Create a recognisable mark for your brand.",
+    "description": "Design a logo system that reads clearly across sizes, backgrounds and everyday applications.",
+    "art": "services-brand",
+    "capabilities": [
+      "Wordmarks",
+      "Symbol exploration",
+      "Responsive lockups"
+    ],
+    "process": [
+      "Explore the brief",
+      "Test marks in context",
+      "Deliver the logo system"
+    ],
+    "technologies": [
+      "Illustrator",
+      "Figma",
+      "SVG"
+    ],
+    "audience": [
+      "Startups",
+      "Rebrands",
+      "Product lines"
+    ],
+    "benefits": [
+      "Vector assets",
+      "Size and colour variants",
+      "Usage guidance"
+    ],
+    "faq_specific": "Will the mark work at small sizes? | We test real use cases such as favicons, social profile images and print placements before finalising the files.",
+    "visual": [
+      "Symbol",
+      "Wordmark",
+      "Lockup"
+    ]
+  },
+  "packaging-design": {
+    "headline": "Make the package work on shelf and in hand.",
+    "description": "Design a packaging system shaped by product information, presentation and production constraints.",
+    "art": "services-brand",
+    "capabilities": [
+      "Dieline layouts",
+      "Range architecture",
+      "Print artwork"
+    ],
+    "process": [
+      "Confirm dimensions and requirements",
+      "Prototype the shelf set",
+      "Prepare artwork for the supplier"
+    ],
+    "technologies": [
+      "Illustrator",
+      "InDesign",
+      "PDF"
+    ],
+    "audience": [
+      "Consumer goods",
+      "Retail launches",
+      "Product ranges"
+    ],
+    "benefits": [
+      "Shelf-ready hierarchy",
+      "Consistent variations",
+      "Supplier-ready files"
+    ],
+    "faq_specific": "Do you need a printer’s dieline? | Yes, for production artwork. We can explore mockups earlier, then use the approved dieline and supplier requirements for delivery.",
+    "visual": [
+      "Dieline",
+      "Label",
+      "Range"
+    ]
+  },
+  "social-media-design": {
+    "headline": "Build a visual kit for everyday publishing.",
+    "description": "Create campaign and social templates that keep posts recognisable across formats and messages.",
+    "art": "services-brand",
+    "capabilities": [
+      "Feed templates",
+      "Story and carousel layouts",
+      "Campaign variants"
+    ],
+    "process": [
+      "Map platform formats",
+      "Design a reusable kit",
+      "Test with real copy"
+    ],
+    "technologies": [
+      "Figma",
+      "Photoshop",
+      "Illustrator"
+    ],
+    "audience": [
+      "Content teams",
+      "Retail brands",
+      "Campaign teams"
+    ],
+    "benefits": [
+      "Editable templates",
+      "Platform-ready layouts",
+      "Practical usage notes"
+    ],
+    "faq_specific": "Can our team edit the templates? | We supply editable layouts and usage notes, then test them with real copy and images.",
+    "visual": [
+      "Feed",
+      "Stories",
+      "Carousels"
+    ]
+  },
+  "3d-motion": {
+    "headline": "Show ideas in motion and in depth.",
+    "description": "Create imagery, animations and browser-based motion that explain products and bring stories to life.",
+    "art": "services-motion",
+    "capabilities": [
+      "Product visualisation",
+      "Motion systems",
+      "Interactive scenes"
+    ],
+    "process": [
+      "Agree the motion purpose",
+      "Review studies and storyboards",
+      "Deliver format-specific assets"
+    ],
+    "technologies": [
+      "Blender",
+      "After Effects",
+      "Three.js"
+    ],
+    "audience": [
+      "Product teams",
+      "Campaign teams",
+      "Creative studios"
+    ],
+    "benefits": [
+      "A visual direction",
+      "Reviewable motion studies",
+      "Delivery-ready exports"
+    ],
+    "faq_specific": "Can one project include stills and motion? | Yes. Planning the outputs together can improve consistency and make better use of approved models and materials.",
+    "visual": [
+      "Model",
+      "Motion",
+      "Render"
+    ]
+  },
+  "3d-visualization": {
+    "headline": "Show the shape, finish and detail of a product.",
+    "description": "Translate reference or CAD data into clear still renders for launch assets, catalogues and creative concepts.",
+    "art": "services-motion",
+    "capabilities": [
+      "Model preparation",
+      "Material and lighting studies",
+      "Render variants"
+    ],
+    "process": [
+      "Collect dimensions and references",
+      "Review materials and angles",
+      "Render approved views"
+    ],
+    "technologies": [
+      "Blender",
+      "PBR materials",
+      "GLB"
+    ],
+    "audience": [
+      "Manufacturers",
+      "Retail brands",
+      "Product studios"
+    ],
+    "benefits": [
+      "Clear product views",
+      "Material variants",
+      "High-resolution renders"
+    ],
+    "faq_specific": "Can you work from CAD files? | We review available CAD, dimensions and reference photos, then identify any model preparation required.",
+    "visual": [
+      "Shape",
+      "Surface",
+      "Lighting"
+    ]
+  },
+  "motion-graphics": {
+    "headline": "Use movement to make ideas easier to follow.",
+    "description": "Give typography, diagrams and brand elements a motion language suited to each message.",
+    "art": "services-motion",
+    "capabilities": [
+      "Kinetic typography",
+      "Animated diagrams",
+      "Brand motion rules"
+    ],
+    "process": [
+      "Break down the message",
+      "Review timing studies",
+      "Render placement variants"
+    ],
+    "technologies": [
+      "After Effects",
+      "Illustrator",
+      "Lottie"
+    ],
+    "audience": [
+      "Presentations",
+      "Campaigns",
+      "Product explainers"
+    ],
+    "benefits": [
+      "Clear timing",
+      "Readable graphics",
+      "Placement-specific files"
+    ],
+    "faq_specific": "Can you provide a version without sound? | Yes. We plan graphics and typography to communicate clearly in muted placements and agree any caption needs.",
+    "visual": [
+      "Type",
+      "Timing",
+      "Sequence"
+    ]
+  },
+  "product-animation": {
+    "headline": "Show what a product does in seconds.",
+    "description": "Explain movement, assembly or a feature with planned camera angles and clear visual emphasis.",
+    "art": "services-motion",
+    "capabilities": [
+      "Exploded views",
+      "Feature sequences",
+      "Turntables"
+    ],
+    "process": [
+      "Select the essential features",
+      "Animate a rough pass",
+      "Light and render final shots"
+    ],
+    "technologies": [
+      "Blender",
+      "After Effects",
+      "MP4"
+    ],
+    "audience": [
+      "Product launches",
+      "Hardware",
+      "Retail catalogues"
+    ],
+    "benefits": [
+      "Feature-focused clips",
+      "Reusable camera views",
+      "Versioned exports"
+    ],
+    "faq_specific": "What should we show in a short clip? | We prioritise the feature or movement viewers need to understand, then use framing and timing to make it clear.",
+    "visual": [
+      "Assemble",
+      "Turn",
+      "Explain"
+    ]
+  },
+  "interactive-webgl": {
+    "headline": "Put a responsive 3D view in the browser.",
+    "description": "Create real-time product or scene interactions with practical performance limits and a still fallback.",
+    "art": "services-motion",
+    "capabilities": [
+      "Optimised models",
+      "Pointer and touch controls",
+      "Progressive loading"
+    ],
+    "process": [
+      "Set device budgets",
+      "Prototype controls",
+      "Test on slower graphics hardware"
+    ],
+    "technologies": [
+      "Three.js",
+      "WebGL",
+      "glTF"
+    ],
+    "audience": [
+      "Product teams",
+      "Exhibitions",
+      "Interactive campaigns"
+    ],
+    "benefits": [
+      "Lightweight scene assets",
+      "Responsive interaction",
+      "Fallback presentation"
+    ],
+    "faq_specific": "What happens on slower devices? | We set scene budgets, test representative devices and plan a still or lower-cost fallback where appropriate.",
+    "visual": [
+      "Load",
+      "Inspect",
+      "Rotate"
+    ]
+  },
+  "cinematic-animation": {
+    "headline": "Tell a visual story in a focused sequence.",
+    "description": "Plan and produce a short animation around a clear dramatic or explanatory beat.",
+    "art": "services-motion",
+    "capabilities": [
+      "Storyboards and animatics",
+      "2D and 3D shot design",
+      "Compositing"
+    ],
+    "process": [
+      "Agree the story beats",
+      "Review an animatic",
+      "Finish and export the sequence"
+    ],
+    "technologies": [
+      "Blender",
+      "After Effects",
+      "Premiere Pro"
+    ],
+    "audience": [
+      "Launches",
+      "Brand films",
+      "Exhibitions"
+    ],
+    "benefits": [
+      "A planned shot sequence",
+      "Reviewable cuts",
+      "Delivery masters"
+    ],
+    "faq_specific": "When do we review the story and timing? | The storyboard and animatic let you review sequence and pacing before full production.",
+    "visual": [
+      "Frame",
+      "Shot",
+      "Sequence"
+    ]
+  },
+  "growth-marketing": {
+    "headline": "Give your marketing a clearer direction.",
+    "description": "Plan campaigns, channels and creative around measurable behaviours and a realistic operating rhythm.",
+    "art": "services-growth",
+    "capabilities": [
+      "Channel strategy",
+      "Campaign planning",
+      "Measurement design"
+    ],
+    "process": [
+      "Establish the baseline",
+      "Plan the first campaign cycle",
+      "Review and prioritise"
+    ],
+    "technologies": [
+      "GA4",
+      "Search Console",
+      "Ads platforms"
+    ],
+    "audience": [
+      "Small marketing teams",
+      "Growing brands",
+      "Service businesses"
+    ],
+    "benefits": [
+      "A clear channel plan",
+      "Useful measures",
+      "A review rhythm"
+    ],
+    "faq_specific": "Can we start with one channel? | Yes. We can focus on a channel with sufficient data and capacity, then expand after reviewing the results.",
+    "visual": [
+      "Plan",
+      "Launch",
+      "Learn"
+    ]
+  },
+  "digital-marketing-strategy": {
+    "headline": "Decide what to prioritise across channels.",
+    "description": "Turn business objectives into a channel plan, campaign priorities and a practical measurement approach.",
+    "art": "services-growth",
+    "capabilities": [
+      "Audience mapping",
+      "Channel planning",
+      "Measurement frameworks"
+    ],
+    "process": [
+      "Review audience and baseline",
+      "Prioritise opportunities",
+      "Set the review schedule"
+    ],
+    "technologies": [
+      "GA4",
+      "Search Console",
+      "Looker Studio"
+    ],
+    "audience": [
+      "Marketing leaders",
+      "Founders",
+      "Growth teams"
+    ],
+    "benefits": [
+      "An actionable roadmap",
+      "Defined measures",
+      "Clear channel priorities"
+    ],
+    "faq_specific": "What access is useful for the initial review? | Existing channel reports, analytics and business objectives help establish a baseline and identify gaps.",
+    "visual": [
+      "Audience",
+      "Channels",
+      "Measures"
+    ]
+  },
+  "social-media-management": {
+    "headline": "Publish with a sustainable rhythm.",
+    "description": "Plan, organise and review social content so your team can work consistently and learn from audience feedback.",
+    "art": "services-growth",
+    "capabilities": [
+      "Editorial calendars",
+      "Approval workflows",
+      "Community guidelines"
+    ],
+    "process": [
+      "Audit profiles and resources",
+      "Plan a publishing cycle",
+      "Review content and responses"
+    ],
+    "technologies": [
+      "Meta Business Suite",
+      "Editorial calendar",
+      "Platform Insights"
+    ],
+    "audience": [
+      "Small teams",
+      "Community brands",
+      "Service businesses"
+    ],
+    "benefits": [
+      "A working calendar",
+      "Clear approvals",
+      "Useful reporting"
+    ],
+    "faq_specific": "How are posts approved? | We agree reviewers, deadlines and publishing responsibilities before preparing the first calendar.",
+    "visual": [
+      "Calendar",
+      "Approve",
+      "Publish"
+    ]
+  },
+  "social-media-advertising": {
+    "headline": "Test creative with the right audiences.",
+    "description": "Plan paid social placements around defined audiences, creative hypotheses and a clear next action.",
+    "art": "services-growth",
+    "capabilities": [
+      "Audience planning",
+      "Ad variants",
+      "Placement analysis"
+    ],
+    "process": [
+      "Define the campaign goal",
+      "Set a creative test",
+      "Review audience signals"
+    ],
+    "technologies": [
+      "Meta Ads Manager",
+      "TikTok Ads Manager",
+      "GA4"
+    ],
+    "audience": [
+      "Retail launches",
+      "Campaign teams",
+      "Lead generation teams"
+    ],
+    "benefits": [
+      "A structured test",
+      "Placement-ready creative",
+      "Clear reporting"
+    ],
+    "faq_specific": "Can we test creative before increasing spend? | Yes. We agree a small set of variations, a deliberate test budget and the metrics for reviewing results.",
+    "visual": [
+      "Audience",
+      "Creative",
+      "Placement"
+    ]
+  },
+  "search-engine-optimization": {
+    "headline": "Make useful pages easier to find.",
+    "description": "Improve how search engines and readers discover, understand and navigate your content.",
+    "art": "services-growth",
+    "capabilities": [
+      "Technical SEO",
+      "Search intent mapping",
+      "Internal link planning"
+    ],
+    "process": [
+      "Review index coverage",
+      "Prioritise page improvements",
+      "Monitor search visibility"
+    ],
+    "technologies": [
+      "Search Console",
+      "GA4",
+      "Lighthouse"
+    ],
+    "audience": [
+      "Publishers",
+      "Service businesses",
+      "Retail sites"
+    ],
+    "benefits": [
+      "An SEO action list",
+      "Clear page priorities",
+      "A monitoring plan"
+    ],
+    "faq_specific": "Can you guarantee rankings? | Search rankings vary and cannot be guaranteed. We track meaningful improvements in indexing, page quality and relevant visibility.",
+    "visual": [
+      "Crawl",
+      "Content",
+      "Search"
+    ]
+  },
+  "paid-advertising": {
+    "headline": "Put paid campaigns on measurable footing.",
+    "description": "Structure budgets, targeting and landing pages around actions your team can measure and evaluate.",
+    "art": "services-growth",
+    "capabilities": [
+      "Search and display planning",
+      "Conversion tracking",
+      "Budget and query review"
+    ],
+    "process": [
+      "Confirm conversion definitions",
+      "Organise campaigns and landing pages",
+      "Review spend and search terms"
+    ],
+    "technologies": [
+      "Google Ads",
+      "Microsoft Advertising",
+      "GA4"
+    ],
+    "audience": [
+      "Lead generation",
+      "Retail",
+      "Growth teams"
+    ],
+    "benefits": [
+      "Clear account structure",
+      "Verified tracking",
+      "A budget review process"
+    ],
+    "faq_specific": "Who controls the ad accounts and budget? | We plan around accounts and budgets you control, with access and spending responsibilities agreed in advance.",
+    "visual": [
+      "Query",
+      "Budget",
+      "Conversion"
+    ]
+  },
+  "campaign-development": {
+    "headline": "Give every campaign touchpoint one purpose.",
+    "description": "Build a coordinated idea, creative system and rollout plan around a meaningful audience action.",
+    "art": "services-growth",
+    "capabilities": [
+      "Campaign concepts",
+      "Channel asset planning",
+      "Rollout sequencing"
+    ],
+    "process": [
+      "Agree the audience and action",
+      "Build the creative system",
+      "Plan launch and review"
+    ],
+    "technologies": [
+      "Figma",
+      "GA4",
+      "Channel reporting"
+    ],
+    "audience": [
+      "Launch teams",
+      "Retail brands",
+      "Campaign partners"
+    ],
+    "benefits": [
+      "A creative system",
+      "Channel-specific assets",
+      "A launch checklist"
+    ],
+    "faq_specific": "How do you adapt one idea across channels? | We define the core message and action first, then adapt the format and copy to each placement.",
+    "visual": [
+      "Concept",
+      "Channels",
+      "Launch"
+    ]
+  }
+}

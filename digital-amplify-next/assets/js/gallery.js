@@ -62,18 +62,18 @@ function artwork(image, w, h, layer, content) {
         }
         if (show('type')) {
             ctx.fillStyle = orange;
-            ctx.font = '600 14px "Space Grotesk", Arial';
+            ctx.font = '600 14px "Poppins", Arial';
             ctx.fillText(content.eyebrow, labelX, labelY - 24);
             ctx.fillStyle = paper;
-            ctx.font = '700 ' + (mobile ? 48 : 78) + 'px "Space Grotesk", Arial';
+            ctx.font = '700 ' + (mobile ? 48 : 78) + 'px "Poppins", Arial';
             ctx.fillText(content.headline_first, labelX, labelY + 42);
             ctx.fillText(content.headline_second, labelX, labelY + (mobile ? 92 : 118));
         }
         if (show('navigation')) {
             ctx.fillStyle = paper;
-            ctx.font = '700 19px "Space Grotesk", Arial';
+            ctx.font = '700 19px "Poppins", Arial';
             ctx.fillText(content.name, labelX, 34);
-            ctx.font = '500 14px "Space Grotesk", Arial';
+            ctx.font = '500 14px "Poppins", Arial';
             ctx.textAlign = 'right';
             ctx.fillText(mobile ? 'Menu  +' : content.nav.join('     '), w - labelX, 34);
             ctx.textAlign = 'left';
@@ -84,7 +84,7 @@ function artwork(image, w, h, layer, content) {
             ctx.fillStyle = orange;
             ctx.fillRect(labelX, y, 134, 31);
             ctx.fillStyle = '#14110e';
-            ctx.font = '700 13px "Space Grotesk", Arial';
+            ctx.font = '700 13px "Poppins", Arial';
             ctx.fillText(content.action, labelX + 11, y + 20);
         }
     });

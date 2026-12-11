@@ -47,3 +47,7 @@ Apply these instructions to all work in this theme. Read PROJECT_CONTEXT.md firs
 ## Knowledge graph and handover
 
 - Maintain WEBSITE_KNOWLEDGE_GRAPH.md and PROJECT_HANDOVER.md throughout the project. Update both in the same work session whenever routes, architecture, integrations, content models, deployment steps, verified behavior, or open issues change. Record what changed, what was verified, and what remains open.
+
+## Backup permission
+
+- Ask the user for explicit permission before creating any backup, including automatic or precautionary backups. Create a backup only after the user approves it.

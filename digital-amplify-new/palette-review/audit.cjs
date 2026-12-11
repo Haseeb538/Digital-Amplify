@@ -7,7 +7,7 @@ try{
 const p=await b.newPage({viewport:{width:1920,height:950}});
 if(mode==='pre-color'){
  await p.route('**/assets/brand-colors.css*',r=>r.fulfill({body:'',contentType:'text/css'}));
- await p.route('**/assets/js/unbound.js*',r=>r.fulfill({body:fs.readFileSync('palette-review/unbound-before.js.bak'),contentType:'text/javascript'}));
+ await p.route('**/assets/js/unbound.js*',r=>r.fulfill({body:fs.readFileSync('final-motion-review/staged/unbound.js'),contentType:'text/javascript'}));
 }
 const errors=[];p.on('pageerror',e=>errors.push(e.message));
 await p.goto(home);

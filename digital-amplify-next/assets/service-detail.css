@@ -1,0 +1,67 @@
+.ds{--ds-navy:#123e64;--ds-ink:#17334d;--ds-accent:#f46b20;--ds-blue:#e7eef7;--ds-bg:#f8f9fb;--ds-muted:#54677f;background:var(--ds-bg);color:var(--ds-ink);padding-top:clamp(6.5rem,10vw,9rem);font-family:Poppins,system-ui,sans-serif}
+body:has(.ds) .site-header{color:#123e64;text-shadow:none}
+.ds h1,.ds h2,.ds h3{color:var(--ds-navy);margin:0;line-height:1.06;letter-spacing:-.04em}
+.ds h1{font-size:clamp(2.7rem,5.8vw,6.3rem);overflow-wrap:anywhere}
+.ds h2{font-size:clamp(2rem,4vw,4.1rem);max-width:18ch}
+.ds h3{font-size:clamp(1.13rem,1.8vw,1.55rem)}
+.ds p{margin:.8rem 0 0;line-height:1.65;color:var(--ds-muted);max-width:61ch}
+.ds a{color:inherit}
+.ds a:focus-visible,.ds summary:focus-visible{outline:2px solid #a9430c;outline-offset:5px}
+.ds-wrap{width:min(100% - 2.5rem,74rem);margin-inline:auto}
+.ds-crumb{font-size:.85rem}
+.ds-crumb ol{display:flex;flex-wrap:wrap;gap:.45rem .65rem;list-style:none;padding:0;margin:0;color:var(--ds-muted)}
+.ds-crumb li+li::before{content:"/";margin-right:.55rem;color:#a9430c}
+.ds-hero,.ds-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:clamp(2rem,5vw,5rem)}
+.ds-hero{padding-block:clamp(2.5rem,6vw,6.5rem);grid-template-columns:minmax(0,1fr) minmax(0,.96fr)}
+.ds .ds-kicker{color:#a9430c;text-transform:uppercase;letter-spacing:.115em;font-weight:700;font-size:.76rem;margin:0 0 .85rem}
+.ds .ds-lead{font-weight:700;color:var(--ds-navy);font-size:clamp(1.18rem,2vw,1.65rem);line-height:1.3;margin-top:1.2rem}
+.ds-actions{display:flex;gap:1rem 1.4rem;align-items:center;flex-wrap:wrap;margin-top:1.7rem}
+.ds .ds-button{display:inline-flex;align-items:center;justify-content:space-between;gap:1.1rem;background:var(--ds-navy);color:#fff;text-decoration:none;padding:.9rem 1.15rem;border-radius:.35rem;font-weight:700;min-height:48px;width:fit-content}
+.ds-button span,.ds-link span{color:#f46b20}
+.ds .ds-button:hover{background:#24567e}
+.ds .ds-link{text-decoration:underline;text-underline-offset:.33em;font-weight:700;color:var(--ds-navy)}
+.ds-hero-art{margin:0;background:white;padding:.75rem;border:1px solid #d2deeb;border-radius:1.15rem;box-shadow:0 18px 48px #123e6415;overflow:hidden}
+.ds-hero-art img{display:block;width:100%;height:auto;aspect-ratio:1.19;object-fit:cover;border-radius:.7rem}
+.ds-hero-art figcaption{padding:.68rem .25rem .05rem;font-size:.78rem;color:var(--ds-muted)}
+.ds[data-category="creative-digital-experiences"] .ds-hero-art img{aspect-ratio:1.35}
+.ds[data-category="branding-identity"] .ds-hero-art{border-radius:5rem 1rem 1rem}
+.ds[data-category="branding-identity"] .ds-hero-art img{border-radius:4.25rem .6rem .6rem}
+.ds[data-category="3d-motion"] .ds-hero-art img{aspect-ratio:1.04}
+.ds[data-category="growth-marketing"] .ds-hero-art img{aspect-ratio:1.55}
+.ds[data-category="growth-marketing"] .ds-showcase .ds-split>div:first-child,.ds[data-category="branding-identity"] .ds-showcase .ds-split>div:first-child{order:2}
+.ds-band{background:var(--ds-blue)}
+.ds-band>.ds-split,.ds-section,.ds-close>.ds-wrap{padding-block:clamp(3.4rem,7vw,6.5rem)}
+.ds-section.ds-split{align-items:start}
+.ds-audience,.ds-card{background:white;border:1px solid #d2deeb;border-radius:.8rem;padding:1.5rem}
+.ds-audience ul,.ds-benefits,.ds-capabilities,.ds-pills,.ds-related,.ds-demo ul{list-style:none;padding:0;margin:1rem 0 0}
+.ds-audience li,.ds-capabilities li{padding:.75rem 0;border-top:1px solid #d2deeb}
+.ds-benefits li{padding:.5rem 0}
+.ds-benefits span{color:#a9430c;margin-right:.45rem}
+.ds-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem;margin-top:1.4rem}
+.ds-card a:hover,.ds-related a:hover{color:#a9430c}
+.ds-card img,.ds-demo img{display:block;width:100%;height:auto;border-radius:.5rem;margin-bottom:1rem}
+.ds-showcase a{display:inline-block;margin-top:1rem}
+.ds-demo{background:white;border:1px solid #c6d5e5;border-radius:1rem;padding:1rem;box-shadow:0 16px 40px #123e6414}
+.ds-demo-top{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid #d2deeb;padding:.5rem;color:var(--ds-muted);font-size:.8rem}
+.ds-demo-top span:first-child{color:#a9430c;white-space:nowrap}
+.ds-demo ul{display:grid;gap:.6rem}
+.ds-demo li{padding:1rem;background:#f2f6fb;border-radius:.4rem;font-weight:700}
+.ds-demo li span{color:#a9430c;margin-right:.7rem}
+.ds-demo small{display:block;color:var(--ds-muted);margin:.8rem 0 .15rem}
+.ds-process{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:1rem;padding:0;margin:2rem 0;list-style:none}
+.ds-process::before{content:"";position:absolute;top:1.14rem;left:0;right:0;height:2px;background:#f46b20;transform:scaleX(var(--ds-progress,1));transform-origin:left}
+.ds-process li{position:relative}
+.ds-process span{display:grid;place-items:center;width:2.35rem;height:2.35rem;background:#fff;border:1px solid #a9430c;border-radius:50%;color:#a9430c;font-weight:700;margin-bottom:.8rem}
+.ds-pills,.ds-related{display:flex;flex-wrap:wrap;gap:.6rem}
+.ds-pills li,.ds-related a{display:inline-block;background:white;border:1px solid #c6d5e5;padding:.6rem .85rem;border-radius:.45rem;text-decoration:none}
+.ds-faq details{border-bottom:1px solid #c6d5e5;padding:.8rem 0}
+.ds-faq summary{cursor:pointer;color:var(--ds-navy);font-weight:700;padding:.4rem 0}
+.ds-faq p{margin:.4rem 1rem .6rem}
+.ds-close{background:#123e64}
+.ds-close h2{color:white}
+.ds-close .ds-kicker{color:#ffab7d}
+.ds-close .ds-button{background:#fff;color:#123e64;justify-self:end}
+.ds-close .ds-button:hover{background:#e7eef7}
+@media(max-width:760px){.ds-hero,.ds-split{grid-template-columns:minmax(0,1fr);gap:1.6rem}.ds .ds-showcase .ds-split>div:first-child{order:0}.ds-close .ds-button{justify-self:start}.ds-process{grid-template-columns:1fr;gap:1.3rem}.ds-process::before{top:0;bottom:0;left:1.15rem;width:2px;height:auto;transform:scaleY(var(--ds-progress,1));transform-origin:top}.ds-process li{display:grid;grid-template-columns:2.35rem 1fr;align-items:center;gap:1rem}.ds-process span{margin:0}}
+@media(prefers-reduced-motion:reduce){.ds-process::before{transform:none}}
+
